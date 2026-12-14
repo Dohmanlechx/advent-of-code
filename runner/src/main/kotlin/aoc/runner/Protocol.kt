@@ -12,6 +12,11 @@ sealed interface PartResult {
 /** Parses `AOC-RESULT {...}` lines. Anything else (debug output, broken lines) yields null. */
 object ResultLine {
     const val PREFIX = "AOC-RESULT "
+    const val LIMIT_PREFIX = "AOC-LIMIT "
+
+    /** `AOC-LIMIT <seconds>`: the day's own time limit, or null for any other line. */
+    fun parseLimit(line: String): Long? =
+        if (line.startsWith(LIMIT_PREFIX)) line.substring(LIMIT_PREFIX.length).trim().toLongOrNull()?.takeIf { it > 0 } else null
 
     fun parse(line: String): PartResult? {
         if (!line.startsWith(PREFIX)) return null

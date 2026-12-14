@@ -1,21 +1,28 @@
+package y2023
+
+import aoc.Day
+import aoc.rows
 import kotlin.math.pow
 
-fun main(args: Array<String>) {
-    d4a()
-    d4b()
+class Day04 : Day {
+    // Part 2 is a known-slow brute force (about 4.5 minutes), kept as it was solved.
+    override val timeoutSeconds = 600L
+
+    override fun part1(input: String): Any = d4a(input)
+    override fun part2(input: String): Any = d4b(input)
 }
 
-fun d4a() {
-    val cards = generateCardsFromInput()
+private fun d4a(text: String): Any {
+    val cards = generateCardsFromInput(text)
     val points = cards.fold(0) { acc, card ->
         acc + 2.0.pow(card.matchingNumbers().count() - 1).toInt()
     }
-    require(points == 27059)
+    return points
 }
 
-fun d4b() {
+private fun d4b(text: String): Any {
     // Bad solution :) Very slow compile, like 3-5 minutes
-    val cards = generateCardsFromInput()
+    val cards = generateCardsFromInput(text)
     val cardsToCheck = cards.toMutableList()
     var cardCount = cardsToCheck.count()
 
@@ -32,7 +39,7 @@ fun d4b() {
             cardsToCheck.removeFirst()
         }
     }
-    require(cardCount == 5744979)
+    return cardCount
 }
 
 data class Card(
@@ -46,8 +53,8 @@ data class Card(
     }
 }
 
-fun generateCardsFromInput(): List<Card> {
-    return Reader.input(4).map { line ->
+private fun generateCardsFromInput(text: String): List<Card> {
+    return text.rows().map { line ->
         val number = line.substringAfter("Card ").substringBefore(": ").toInt()
         val winningNumbers =
             line.substringAfter(": ").substringBefore(" | ").split(" ").filterNot(String::isEmpty).map(String::toInt)

@@ -1,21 +1,26 @@
-fun main(args: Array<String>) {
-    d6a()
-    d6b()
+package y2023
+
+import aoc.Day
+import aoc.rows
+
+class Day06 : Day {
+    override fun part1(input: String): Any = d6a(input)
+    override fun part2(input: String): Any = d6b(input)
 }
 
-fun d6a() {
-    val times = Reader.input(6)[0].times().map(String::toLong)
-    val distances = Reader.input(6)[1].distances().map(String::toLong)
+private fun d6a(text: String): Any {
+    val times = text.rows()[0].times().map(String::toLong)
+    val distances = text.rows()[1].distances().map(String::toLong)
     val races = List(size = 4) { Race(times[it], distances[it]) }
     val sum = races.fold(1L) { acc, race -> acc * race.winWays() }
-    require(sum == 861300L)
+    return sum
 }
 
-fun d6b() {
-    val time = Reader.input(6)[0].timesFlattened()
-    val distance = Reader.input(6)[1].distancesFlattened()
+private fun d6b(text: String): Any {
+    val time = text.rows()[0].timesFlattened()
+    val distance = text.rows()[1].distancesFlattened()
     val sum = Race(time, distance).winWays()
-    require(sum == 28101347L)
+    return sum
 }
 
 data class Race(val time: Long, val record: Long) {

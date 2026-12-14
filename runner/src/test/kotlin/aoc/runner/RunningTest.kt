@@ -89,6 +89,13 @@ class RunningTest {
     }
 
     @Test
+    fun `a day that declares a longer time limit gets it even with a short timeout`() {
+        val run = repo.run("1999", "8", "--timeout", "1")
+        assertContains(run.row(1999, 8, 1), "pass")
+        assertEquals(0, run.exitCode, run.out)
+    }
+
+    @Test
     fun `multi-line answers are shown and compared`() {
         val run = repo.run("1999", "6")
         assertContains(run.row(1999, 6, 2), "pass")

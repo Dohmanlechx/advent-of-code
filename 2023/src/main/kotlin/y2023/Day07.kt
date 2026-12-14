@@ -1,12 +1,16 @@
+package y2023
+
+import aoc.Day
+import aoc.rows
+
 typealias Hand = List<Char>
 
-fun main(args: Array<String>) {
-    d7a()
-    d7b()
+class Day07 : Day {
+    override fun part1(input: String): Any = d7a(input)
 }
 
-fun d7a() {
-    val input = Reader.input(7)
+private fun d7a(text: String): Any {
+    val input = text.rows()
     val games = mutableListOf<Game>()
 
     for (line in input) {
@@ -49,12 +53,9 @@ fun d7a() {
         acc + (game.bid * (i + 1))
     }
 
-    require(sum == 253954294)
+    return sum
 }
 
-fun d7b() {
-
-}
 
 data class Game(val hand: Hand, val bid: Int)
 

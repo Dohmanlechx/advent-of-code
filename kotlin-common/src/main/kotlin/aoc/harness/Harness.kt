@@ -28,6 +28,7 @@ fun main(args: Array<String>) {
         return
     }
 
+    solution.timeoutSeconds?.let { report("$LIMIT_PREFIX$it") }
     runPart(1) { solution.part1(input) }
     runPart(2) { solution.part2(input) }
 }
@@ -64,6 +65,9 @@ private fun report(line: String) {
     System.out.print("\n$line\n")
     System.out.flush()
 }
+
+/** Announces a day's own time limit (seconds) before its parts run; the runner then waits at least that long. */
+const val LIMIT_PREFIX = "AOC-LIMIT "
 
 /** One result line of the runner protocol. Answers are always JSON strings. */
 fun resultLine(part: Int, status: String, answer: String? = null, nanos: Long? = null, message: String? = null): String {

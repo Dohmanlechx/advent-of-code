@@ -1,12 +1,16 @@
+package y2023
+
+import aoc.Day
+import aoc.rows
 import kotlin.math.max
 
-fun main(args: Array<String>) {
-    d2a()
-    d2b()
+class Day02 : Day {
+    override fun part1(input: String): Any = d2a(input)
+    override fun part2(input: String): Any = d2b(input)
 }
 
-fun d2a() {
-    val games = Reader.input(2)
+private fun d2a(text: String): Any {
+    val games = text.rows()
     val possibleGameIndices = (1..games.count()).toMutableList()
 
     for (game in games) {
@@ -25,11 +29,11 @@ fun d2a() {
     }
 
     val sum = possibleGameIndices.sum()
-    require(sum == 2377)
+    return sum
 }
 
-fun d2b() {
-    val games = Reader.input(2)
+private fun d2b(text: String): Any {
+    val games = text.rows()
     var sum = 0
 
     for (game in games) {
@@ -49,7 +53,7 @@ fun d2b() {
         sum += (r * g * b)
     }
 
-    require(sum == 71220)
+    return sum
 }
 
 enum class RGB(val limit: Int) {

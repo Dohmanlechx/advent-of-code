@@ -118,15 +118,15 @@ class ScaffoldTest {
 
     @Test
     fun `scaffolding a day creates an unsolved stub, an empty example and fetches the input`() {
-        val run = repo.run("new", "1999", "8", env = mapOf("AOC_BASE_URL" to aoc.url, "AOC_SESSION" to "t"))
+        val run = repo.run("new", "1999", "10", env = mapOf("AOC_BASE_URL" to aoc.url, "AOC_SESSION" to "t"))
         assertEquals(0, run.exitCode, run.out + run.err)
-        val stub = repo.file("1999/src/main/kotlin/y1999/Day08.kt").readText()
+        val stub = repo.file("1999/src/main/kotlin/y1999/Day10.kt").readText()
         assertContains(stub, "package y1999")
-        assertContains(stub, "class Day08 : Day")
+        assertContains(stub, "class Day10 : Day")
         assertEquals(2, Regex("NotImplemented").findAll(stub).count() - 1, stub) // import + two parts
-        assertEquals("", repo.file("examples/1999/08.txt").readText())
-        assertEquals("1\n2\n3\n4\n", repo.file("inputs/1999/08.txt").readText())
-        assertEquals(listOf("/1999/day/8/input"), aoc.requests.map { it.path })
+        assertEquals("", repo.file("examples/1999/10.txt").readText())
+        assertEquals("1\n2\n3\n4\n", repo.file("inputs/1999/10.txt").readText())
+        assertEquals(listOf("/1999/day/10/input"), aoc.requests.map { it.path })
     }
 
     @Test

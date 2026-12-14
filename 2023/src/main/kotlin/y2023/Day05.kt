@@ -1,12 +1,9 @@
-fun main(args: Array<String>) {
-    d5a()
-    d5b()
-}
+package y2023
 
-fun d5a() {
+import aoc.Day
+import aoc.NotImplemented
 
-}
-
-fun d5b() {
-
+/** Not solved: the old file was an empty template. */
+class Day05 : Day {
+    override fun part1(input: String): Any = NotImplemented
 }

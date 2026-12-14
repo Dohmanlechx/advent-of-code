@@ -1,10 +1,15 @@
-fun main(args: Array<String>) {
-    d1a()
-    d1b()
+package y2023
+
+import aoc.Day
+import aoc.rows
+
+class Day01 : Day {
+    override fun part1(input: String): Any = d1a(input)
+    override fun part2(input: String): Any = d1b(input)
 }
 
-fun d1a() {
-    val lines = Reader.input(1)
+private fun d1a(text: String): Any {
+    val lines = text.rows()
     var sum = 0
 
     lines.forEach { line ->
@@ -13,10 +18,10 @@ fun d1a() {
         sum += number
     }
 
-    require(sum == 54927)
+    return sum
 }
 
-fun d1b() {
+private fun d1b(text: String): Any {
     val map = mapOf(
         "one" to "1",
         "two" to "2",
@@ -29,7 +34,7 @@ fun d1b() {
         "nine" to "9",
     )
 
-    val lines = Reader.input(1)
+    val lines = text.rows()
     var sum = 0
 
     lines.forEach { line ->
@@ -54,7 +59,7 @@ fun d1b() {
         sum += number
     }
 
-    require(sum == 54581)
+    return sum
 }
 
 fun String.convertFirstLastToNumber() = "${first()}${last()}".toInt()

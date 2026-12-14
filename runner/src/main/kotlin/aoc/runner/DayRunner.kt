@@ -42,9 +42,14 @@ class DayRunner(private val env: Map<String, String> = System.getenv()) {
         val process = ProcessBuilder(launch.command).directory(launch.workDir.toFile()).start()
         process.outputStream.close()
         val results = java.util.concurrent.ConcurrentHashMap<Int, PartResult>()
+        val limitSeconds = java.util.concurrent.atomic.AtomicLong(timeoutSeconds)
         val stderr = java.util.concurrent.ConcurrentLinkedDeque<String>()
         val outReader = Thread {
-            process.inputStream.bufferedReader().forEachLine { line -> ResultLine.parse(line)?.let { results[it.part] = it } }
+            process.inputStream.bufferedReader().forEachLine { line ->
+                ResultLine.parse(line)?.let { results[it.part] = it }
+                // A day may ask for more time than --timeout, never less.
+                ResultLine.parseLimit(line)?.let { s -> limitSeconds.accumulateAndGet(s, ::maxOf) }
+            }
         }.apply { isDaemon = true; start() }
         val errReader = Thread {
             process.errorStream.bufferedReader().forEachLine { line ->
@@ -53,7 +58,12 @@ class DayRunner(private val env: Map<String, String> = System.getenv()) {
             }
         }.apply { isDaemon = true; start() }
 
-        val finished = process.waitFor(timeoutSeconds, TimeUnit.SECONDS)
+        var finished = false
+        while (!finished) {
+            val left = start + TimeUnit.SECONDS.toNanos(limitSeconds.get()) - System.nanoTime()
+            if (left <= 0) break
+            finished = process.waitFor(minOf(left, POLL_NANOS), TimeUnit.NANOSECONDS)
+        }
         val wall = System.nanoTime() - start
         if (!finished) {
             process.descendants().forEach { it.destroyForcibly() }
@@ -84,5 +94,6 @@ class DayRunner(private val env: Map<String, String> = System.getenv()) {
     companion object {
         const val HARNESS_MAIN = "aoc.harness.HarnessKt"
         private const val STDERR_TAIL = 8
+        private val POLL_NANOS = TimeUnit.MILLISECONDS.toNanos(200)
     }
 }

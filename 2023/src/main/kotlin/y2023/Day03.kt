@@ -1,21 +1,29 @@
+package y2023
+
+import aoc.Day
+import aoc.rows
 import kotlin.math.absoluteValue
 
-fun main(args: Array<String>) {
-    val lines = Reader.input(3)
+class Day03 : Day {
+    override fun part1(input: String): Any = d3a(adjacentToSymbols(input))
+    override fun part2(input: String): Any = d3b(adjacentToSymbols(input))
+}
+
+private fun adjacentToSymbols(text: String): List<Number> {
+    val lines = text.rows()
     val symbolCoordinates = mutableListOf<Point>()
     val numbers = lines.numbersAdjacentToSymbols { symbolCoordinates.add(it) }
     val adjacentToSymbols = numbers.filter { it.isAdjacent(symbolCoordinates) }
 
-    d3a(adjacentToSymbols)
-    d3b(adjacentToSymbols)
+    return adjacentToSymbols
 }
 
-fun d3a(adjacentToSymbols: List<Number>) {
+private fun d3a(adjacentToSymbols: List<Number>): Int {
     val sum = adjacentToSymbols.map(Number::value).sum()
-    require(sum == 498559)
+    return sum
 }
 
-fun d3b(adjacentToSymbols: List<Number>) {
+private fun d3b(adjacentToSymbols: List<Number>): Int {
     val numbersHavingSameGear =
         adjacentToSymbols.filter { number -> adjacentToSymbols.count { it.gear == number.gear } > 1 }
     val gears = numbersHavingSameGear.groupBy(Number::gear)
@@ -26,7 +34,7 @@ fun d3b(adjacentToSymbols: List<Number>) {
         sum += n.reduce { x, y -> x * y }
     }
 
-    require(sum == 72246648)
+    return sum
 }
 
 fun List<String>.numbersAdjacentToSymbols(onSymbolFound: (Point) -> Unit): List<Number> {

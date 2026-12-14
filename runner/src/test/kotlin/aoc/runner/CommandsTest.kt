@@ -103,6 +103,15 @@ class InteractiveTest {
     }
 
     @Test
+    fun `the results screen can accept new answers`() {
+        // 1999, day 02 (has a new part 2), accept, quit
+        val run = repo.run(stdin = "2\n2\na\nq\n")
+        assertContains(run.out, "Accepted answers/1999.txt: 02.2 = brand new")
+        assertContains(repo.file("answers/1999.txt").readText(), "02.2 = brand new")
+        assertContains(repo.file("answers/1999.txt").readText(), "02.1 = 42")
+    }
+
+    @Test
     fun `the menu offers all days of a year`() {
         val run = repo.run(stdin = "1\n0\n\nq\n")
         assertContains(run.row(1998, 1, 1), "pass")

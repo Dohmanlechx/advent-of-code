@@ -1,10 +1,14 @@
-fun main(args: Array<String>) {
-    d07a()
-    d07b()
+package y2024
+
+import aoc.Day
+import aoc.rows
+
+class Day07 : Day {
+    override fun part1(input: String): Any = d07a(input)
 }
 
-fun d07a() {
-    val calibrations = Reader.input("d07")
+private fun d07a(text: String): Long {
+    val calibrations = text.rows()
 
     val sum = calibrations.fold(0L) { acc, it ->
         val result = it.substringBefore(":").toLong()
@@ -12,14 +16,11 @@ fun d07a() {
         acc + if (isCalibrationValid(result, numbers)) result else 0L
     }
 
-    println(sum)
+    return sum
     // sum is most likely 945512582195 (3749 for example input data)
     // won't submit as I looked up the solution online - recursion is my weakness
 }
 
-fun d07b() {
-    val lines = Reader.input("d07")
-}
 
 private fun isCalibrationValid(result: Long, numbers: List<Long>): Boolean {
     // Base case

@@ -1,19 +1,21 @@
-import kotlin.time.measureTime
+package y2024
+
+import aoc.Day
+import aoc.NotImplemented
+import aoc.rows
 
 private val possibleDirections = listOf(Dir.N, Dir.E, Dir.S, Dir.W)
 private val walls = mutableSetOf<Vector2>()
 private lateinit var room: List<String>
 private var goal = Vector2(0, 0)
 
-fun main(args: Array<String>) {
-    measureTime {
-        d16a()
-        d16b()
-    }.let { println("d16 completed in $it") }
+/** Unfinished: neither part was solved. The work in progress below only ever ran on the example. */
+class Day16 : Day {
+    override fun part1(input: String): Any = NotImplemented
 }
 
-fun d16a() {
-    room = Reader.example("d16")
+private fun d16a(example: String) {
+    room = example.rows()
     val reindeer = Reindeer()
 
     for (y in room.indices) {
@@ -30,9 +32,6 @@ fun d16a() {
 
 }
 
-fun d16b() {
-    val lines = Reader.input("d16")
-}
 
 private fun printRoom(room: List<String>, reindeer: Reindeer, goal: Vector2) {
     for (y in room.indices) {

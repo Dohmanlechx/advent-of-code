@@ -22,6 +22,13 @@ class AnswersFileTest {
     }
 
     @Test
+    fun `keeps trailing spaces of an answer such as the last row of a drawing`() {
+        val answer = "* \n *  "
+        val line = AnswersFile.formatLine(PartKey(14, 2), answer)
+        assertEquals(answer, AnswersFile.parse("$line\n", "a.txt")[PartKey(14, 2)])
+    }
+
+    @Test
     fun `formats a line that parses back to the same answer`() {
         val answer = "#..#\n\\ok"
         val line = AnswersFile.formatLine(PartKey(6, 2), answer)

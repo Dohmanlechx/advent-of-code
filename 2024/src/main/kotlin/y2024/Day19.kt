@@ -1,25 +1,31 @@
-import kotlin.time.measureTime
+package y2024
 
-private val input = Reader.input("d19", split = "\n\n")
-private val patterns = input[0].split(", ")
-private val designs = input[1].split("\n")
+import aoc.Day
+import aoc.rows
+
+private lateinit var patterns: List<String>
+private lateinit var designs: List<String>
 private val cache = mutableMapOf<String, Long>()
 
-fun main(args: Array<String>) {
-    measureTime {
-       d19a()
-       d19b()
-    }.let { println("d19 completed in $it") }
+class Day19 : Day {
+    override fun part1(input: String): Any = load(input).let { d19a() }
+    override fun part2(input: String): Any = load(input).let { d19b() }
 }
 
-fun d19a() {
+private fun load(text: String) {
+    val input = text.rows("\n\n")
+    patterns = input[0].split(", ")
+    designs = input[1].split("\n")
+}
+
+private fun d19a(): Int {
     val sum = designs.count(::p1)
-    require(sum == 280)
+    return sum
 }
 
-fun d19b() {
+private fun d19b(): Long {
     val sum = designs.fold(0L) { acc, it -> acc + p2(it, 0L) }
-    require(sum == 606411968721181)
+    return sum
 }
 
 private fun p1(d: String): Boolean {

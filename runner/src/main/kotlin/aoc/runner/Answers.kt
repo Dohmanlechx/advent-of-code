@@ -21,8 +21,8 @@ object AnswersFile {
 
     fun parse(text: String, name: String): Map<PartKey, String> {
         val result = LinkedHashMap<PartKey, String>()
-        text.replace("\r", "").lines().forEachIndexed { index, raw ->
-            val line = raw.trimEnd()
+        text.replace("\r", "").lines().forEachIndexed { index, line ->
+            // Trailing spaces are part of the answer (the last row of a drawing), so the line is not trimmed.
             if (line.isBlank() || line.trimStart().startsWith("#")) return@forEachIndexed
             val m = LINE.matchEntire(line) ?: throw Malformed("$name line ${index + 1}: expected 'DD.P = answer', got '$line'")
             val key = PartKey(m.groupValues[1].toInt(), m.groupValues[2].toInt())

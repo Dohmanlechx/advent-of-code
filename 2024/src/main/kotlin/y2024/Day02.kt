@@ -1,24 +1,28 @@
+package y2024
+
+import aoc.Day
+import aoc.rows
 import kotlin.math.abs
 
-fun main(args: Array<String>) {
-    d02a()
-    d02b()
+class Day02 : Day {
+    override fun part1(input: String): Any = d02a(input)
+    override fun part2(input: String): Any = d02b(input)
 }
 
-fun d02a() {
-    val sum = Reader.input("d02").count {
+private fun d02a(text: String): Int {
+    val sum = text.rows().count {
         val line = it.split(" ").map(String::toInt)
         checkLine(line)
     }
-    require(sum == 559)
+    return sum
 }
 
-fun d02b() {
-    val sum = Reader.input("d02").count {
+private fun d02b(text: String): Int {
+    val sum = text.rows().count {
         val line = it.split(" ").map(String::toInt)
         (-1..<line.count()).any { i -> checkLine(line, removeAt = i) }
     }
-    require(sum == 601)
+    return sum
 }
 
 private fun checkLine(line: List<Int>, removeAt: Int = -1): Boolean {

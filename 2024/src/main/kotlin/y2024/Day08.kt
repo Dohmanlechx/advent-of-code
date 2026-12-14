@@ -1,14 +1,16 @@
-import kotlin.time.measureTime
+package y2024
 
-fun main(args: Array<String>) {
-    measureTime {
-        d08()
-    }.let { println("d08 completed in $it") }
+import aoc.Day
+import aoc.rows
+
+class Day08 : Day {
+    override fun part1(input: String): Any = d08(input).first
+    override fun part2(input: String): Any = d08(input).second
 }
 
-fun d08() {
-    var p1Input = Reader.input("d08")
-    var p2Input = Reader.input("d08")
+private fun d08(text: String): Pair<Int, Int> {
+    var p1Input = text.rows()
+    var p2Input = text.rows()
     val antennas = mutableMapOf<Char, MutableList<Vector2>>()
 
     for (x in 0..<p1Input[0].count()) {
@@ -35,8 +37,7 @@ fun d08() {
         }
     }
 
-    require(p1Input.countNodes() == 423)
-    require(p2Input.countNodes() == 1287)
+    return p1Input.countNodes() to p2Input.countNodes()
 }
 
 private fun List<String>.countNodes() = joinToString().count { it == '#' }

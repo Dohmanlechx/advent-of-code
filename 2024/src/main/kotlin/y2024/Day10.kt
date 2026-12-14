@@ -1,10 +1,17 @@
-import kotlin.time.measureTime
+package y2024
+
+import aoc.Day
+import aoc.rows
 
 private val possibleDirections = listOf(Dir.N, Dir.E, Dir.S, Dir.W)
 
-fun main(args: Array<String>) {
-    measureTime {
-        val map = Reader.input("d10")
+class Day10 : Day {
+    override fun part1(input: String): Any = solve(input).first
+    override fun part2(input: String): Any = solve(input).second
+}
+
+private fun solve(text: String): Pair<Int, Int> {
+        val map = text.rows()
         val zeroes = mutableSetOf<Vector2>()
 
         for (x in 0..<map[0].count()) {
@@ -16,9 +23,7 @@ fun main(args: Array<String>) {
         val p1 = zeroes.fold(0) { acc, v2 -> acc + map.trailhead(v2, visited = mutableSetOf()) }
         val p2 = zeroes.fold(0) { acc, v2 -> acc + map.trailhead(v2, visited = null) }
 
-        require(p1 == 482)
-        require(p2 == 1094)
-    }.let { println("d10 completed in $it") }
+        return p1 to p2
 }
 
 private fun List<String>.peek(v2: Vector2, dir: Dir): Int? =

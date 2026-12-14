@@ -1,22 +1,25 @@
-import kotlin.time.measureTime
+package y2024
 
-fun main(args: Array<String>) {
-    measureTime {
-        val lab = Reader.input("d06")
-        val guardPath = d06a(lab)
-        d06b(lab, guardPath)
-    }.let { println("d06 completed in $it") }
+import aoc.Day
+import aoc.rows
+
+class Day06 : Day {
+    override fun part1(input: String): Any = d06a(input.rows()).first
+    override fun part2(input: String): Any {
+        val lab = input.rows()
+        val guardPath = d06a(lab).second
+        return d06b(lab, guardPath)
+    }
 }
 
-fun d06a(lab: List<String>): List<Movement> {
+private fun d06a(lab: List<String>): Pair<Int, List<Movement>> {
     val guard = Guard().apply { setPosition(lab) }
     while (true) guard.peek(lab)?.let { guard.run { if (it == '#') turn() else advance() } } ?: break
     val sum = guard.visited.distinctBy(Movement::pos).count()
-    require(sum == 5095)
-    return guard.visited.drop(1)
+    return sum to guard.visited.drop(1)
 }
 
-fun d06b(lab: List<String>, guardPath: List<Movement>) {
+private fun d06b(lab: List<String>, guardPath: List<Movement>): Int {
     var loops = 0
     guardPath
         .distinctBy(Movement::pos)
@@ -35,7 +38,7 @@ fun d06b(lab: List<String>, guardPath: List<Movement>) {
                 } ?: break
             }
         }
-    require(loops == 1933)
+    return loops
 }
 
 private fun List<String>.withObstacle(obstaclePos: Vector2): List<String> =

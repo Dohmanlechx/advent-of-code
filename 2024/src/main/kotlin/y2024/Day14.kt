@@ -1,18 +1,22 @@
-import kotlin.time.measureTime
+package y2024
+
+import aoc.Day
+import aoc.rows
 
 private const val W = 101
 private const val H = 103
 private const val W_MID = (W - 1) / 2
 private const val H_MID = (H - 1) / 2
 
-fun main(args: Array<String>) {
-    measureTime {
-        d14()
-    }.let { println("d14 completed in $it") }
+class Day14 : Day {
+    override fun part1(input: String): Any = d14(input).first
+    override fun part2(input: String): Any = d14(input).second
 }
 
-fun d14() {
-    val robots = Reader.input("d14").map(Robot::parse)
+private fun d14(text: String): Pair<Int, String> {
+    val robots = text.rows().map(Robot::parse)
+    var result = 0
+    var easterEgg = ""
 
     repeat(7037) { repeat ->
         val second = repeat + 1
@@ -23,18 +27,18 @@ fun d14() {
             it.p = Vector2(x, y)
         }
         when (second) {
-            7037 -> printEasterEgg(robots)
+            7037 -> easterEgg = printEasterEgg(robots)
             100 -> {
-                val result = listOf(
+                result = listOf(
                     robots.count { it.p.x < W_MID && it.p.y < H_MID },
                     robots.count { it.p.x > W_MID && it.p.y < H_MID },
                     robots.count { it.p.x < W_MID && it.p.y > H_MID },
                     robots.count { it.p.x > W_MID && it.p.y > H_MID }
                 ).fold(1) { acc, it -> acc * it }
-                require(result == 218965032)
             }
         }
     }
+    return result to easterEgg
 }
 
 data class Robot(var p: Vector2, val v: Vector2) {
@@ -47,11 +51,11 @@ data class Robot(var p: Vector2, val v: Vector2) {
     }
 }
 
-private fun printEasterEgg(robots: List<Robot>) {
+private fun printEasterEgg(robots: List<Robot>): String = buildString {
     for (y in 0..<H) {
+        if (y > 0) append('\n')
         for (x in 0..<W) {
-            print(if (robots.any { it.p == Vector2(x, y) }) "*" else " ")
+            append(if (robots.any { it.p == Vector2(x, y) }) "*" else " ")
         }
-        println()
     }
 }

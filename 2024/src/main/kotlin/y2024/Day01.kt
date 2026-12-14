@@ -1,29 +1,37 @@
+package y2024
+
+import aoc.Day
+import aoc.rows
 import kotlin.math.abs
 
-fun main(args: Array<String>) {
+class Day01 : Day {
+    override fun part1(input: String): Any = lists(input).let { (a, b) -> d01a(a, b) }
+    override fun part2(input: String): Any = lists(input).let { (a, b) -> d01b(a, b) }
+}
+
+private fun lists(text: String): Pair<List<Int>, List<Int>> {
     val a = mutableListOf<Int>()
     val b = mutableListOf<Int>()
-    for (line in Reader.input("d01")) {
+    for (line in text.rows()) {
         a.add(line.split(" ")[0].toInt())
         b.add(line.split(" ")[1].toInt())
     }
     a.sort()
     b.sort()
 
-    d01a(a, b)
-    d01b(a, b)
+    return a to b
 }
 
-fun d01a(a: List<Int>, b: List<Int>) {
+private fun d01a(a: List<Int>, b: List<Int>): Int {
     val sum = a.foldIndexed(0) { index, acc, i ->
         acc + abs(i - b[index])
     }
-    require(sum == 1341714)
+    return sum
 }
 
-fun d01b(a: List<Int>, b: List<Int>) {
+private fun d01b(a: List<Int>, b: List<Int>): Int {
     val sum = a.fold(0) { acc, i ->
         acc + i * b.count { it == i }
     }
-    require(sum == 27384707)
+    return sum
 }

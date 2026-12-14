@@ -1,18 +1,23 @@
+package y2024
+
+import aoc.Day
+import aoc.rows
+
 const val DO = "do()"
 const val DONT = "don't()"
 
-fun main(args: Array<String>) {
-    d03a()
-    d03b()
+class Day03 : Day {
+    override fun part1(input: String): Any = d03a(input)
+    override fun part2(input: String): Any = d03b(input)
 }
 
-fun d03a() {
-    val sum = Reader.input("d03", split = null)[0].mul()
-    require(sum == 157621318)
+private fun d03a(text: String): Int {
+    val sum = text.rows(null)[0].mul()
+    return sum
 }
 
-fun d03b() {
-    var line = Reader.input("d03", split = null)[0]
+private fun d03b(text: String): Int {
+    var line = text.rows(null)[0]
     var enabled = ""
 
     while (line.contains(DONT)) {
@@ -23,7 +28,7 @@ fun d03b() {
     }
 
     val sum = enabled.mul()
-    require(sum == 79845780)
+    return sum
 }
 
 private fun String.mul(): Int =

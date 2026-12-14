@@ -1,5 +1,15 @@
-fun main(args: Array<String>) {
-    val (rules, updates) = Reader.input("d05", split = "\n\n")
+package y2024
+
+import aoc.Day
+import aoc.rows
+
+class Day05 : Day {
+    override fun part1(input: String): Any = solve(input).first
+    override fun part2(input: String): Any = solve(input).second
+}
+
+private fun solve(text: String): Pair<Int, Int> {
+    val (rules, updates) = text.rows("\n\n")
     val pages = mutableMapOf<Int, Page>()
 
     for (rule in rules.split("\n")) {
@@ -27,8 +37,7 @@ fun main(args: Array<String>) {
         validUpdates.add(update)
     }
 
-    require(validUpdates.sum() == 4774) // Part 01
-    require(invalidUpdates.sum() == 6004) // Part 02
+    return validUpdates.sum() to invalidUpdates.sum()
 }
 
 private fun List<Int>.toSortedPages(pages: MutableMap<Int, Page>) =

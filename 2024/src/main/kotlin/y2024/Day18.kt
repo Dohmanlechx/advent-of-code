@@ -1,5 +1,8 @@
+package y2024
+
+import aoc.Day
+import aoc.rows
 import kotlin.math.abs
-import kotlin.time.measureTime
 
 private const val SIZE = 71
 private const val BYTES = 1024
@@ -9,15 +12,13 @@ private val START = Vector2(0, 0)
 private val GOAL = Vector2(SIZE - 1, SIZE - 1)
 private lateinit var nodes: List<MutableList<Node>>
 
-fun main(args: Array<String>) {
-    measureTime {
-        d18a()
-        d18b()
-    }.let { println("d18 completed in $it") }
+class Day18 : Day {
+    override fun part1(input: String): Any = d18a(input)!!
+    override fun part2(input: String): Any = d18b(input)
 }
 
-fun d18a(p2: ((String) -> Unit)? = null) {
-    val reader = Reader.input("d18")
+private fun d18a(text: String, p2: ((String) -> Unit)? = null): Int? {
+    val reader = text.rows()
 
     val bytePositions = reader
         .take(BYTES + BYTES_OFFSET)
@@ -76,18 +77,19 @@ fun d18a(p2: ((String) -> Unit)? = null) {
             currentNode = currentNode.parent!!
             path++
         }
-        require(path == 280)
+        return path
     }
+    return null
 }
 
 
-fun d18b() {
+private fun d18b(text: String): String {
     var res: String? = null
     while (res == null) {
-        d18a { res = it }
+        d18a(text) { res = it }
         BYTES_OFFSET++
     }
-    require(res == "28,56")
+    return res!!
 }
 
 fun List<List<Node>>.maybeGet(x: Int, y: Int, dir: Dir): Node? =

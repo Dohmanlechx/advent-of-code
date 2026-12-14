@@ -1,8 +1,15 @@
-import kotlin.time.measureTime
+package y2024
 
-fun main(args: Array<String>) {
-    measureTime {
-        val line = Reader.input("d09")[0]
+import aoc.Day
+import aoc.rows
+
+class Day09 : Day {
+    override fun part1(input: String): Any = ids(input).fragmentSlow().checksum()
+    override fun part2(input: String): Any = ids(input).fragmentFast().checksum()
+}
+
+private fun ids(text: String): List<Long?> {
+        val line = text.rows()[0]
         val ids = mutableListOf<Long?>()
         var id = 0L
 
@@ -16,11 +23,7 @@ fun main(args: Array<String>) {
             id++
         }
 
-        val p1 = ids.fragmentSlow().checksum()
-        val p2 = ids.fragmentFast().checksum()
-        require(p1 == 6299243228569)
-        require(p2 == 6326952672104)
-    }.let { println("d09 completed in $it") }
+        return ids
 }
 
 private fun List<Long?>.checksum(): Long =

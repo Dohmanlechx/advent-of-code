@@ -1,16 +1,17 @@
-import kotlin.time.measureTime
+package y2024
 
-private val lines = Reader.input("d23")
+import aoc.Day
+import aoc.rows
+
+private lateinit var lines: List<String>
 private val connections = mutableMapOf<String, MutableSet<String>>()
 
-fun main(args: Array<String>) {
-    measureTime {
-        d23a()
-        d23b()
-    }.let { println("d23 completed in $it") }
+class Day23 : Day {
+    override fun part1(input: String): Any { lines = input.rows(); return d23a() }
+    override fun part2(input: String): Any { lines = input.rows(); return d23b() }
 }
 
-fun d23a() {
+private fun d23a(): Int {
     val triplets = mutableSetOf<String>()
 
     for (line in lines) {
@@ -28,10 +29,10 @@ fun d23a() {
     }
 
     val sum = triplets.count { it.contains(",t") }
-    require(sum == 1083)
+    return sum
 }
 
-fun d23b() {
+private fun d23b(): String {
     val network = mutableMapOf<String, MutableSet<String>>()
 
     for (line in lines) {
@@ -45,5 +46,5 @@ fun d23b() {
     val password = network
         .map { (listOf(it.key) + it.value).sorted().joinToString(",") }
         .groupingBy { it }.eachCount().maxBy { it.value }.key
-    require(password == "as,bu,cp,dj,ez,fd,hu,it,kj,nx,pp,xh,yu")
+    return password
 }

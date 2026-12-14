@@ -1,22 +1,19 @@
-import kotlin.time.measureTime
+package y2024
 
-fun main(args: Array<String>) {
-    measureTime {
-        d13a()
-        d13b()
-    }.let { println("d13 completed in $it") }
+import aoc.Day
+import aoc.rows
+
+class Day13 : Day {
+    override fun part1(input: String): Any = d13a(input)
 }
 
-fun d13a() {
-    val tokens = Reader.input("d13", split = "\n\n").fold(0) { acc, it ->
+private fun d13a(text: String): Int {
+    val tokens = text.rows("\n\n").fold(0) { acc, it ->
         acc + tokensNeededToWinP1(it.split("\n"))
     }
-    require(tokens == 37686)
+    return tokens
 }
 
-fun d13b() {
-    val lines = Reader.input("d13")
-}
 
 fun tokensNeededToWinP1(machine: List<String>): Int {
     val a = machine[0].parseButton()

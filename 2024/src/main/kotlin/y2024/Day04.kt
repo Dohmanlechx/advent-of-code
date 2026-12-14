@@ -1,12 +1,21 @@
-fun main(args: Array<String>) {
-    val letters = Reader.input("d04")
-    val rowSize = letters.count()
-    val colSize = letters[0].count()
-    d04a(letters, rowSize, colSize)
-    d04b(letters, rowSize, colSize)
+package y2024
+
+import aoc.Day
+import aoc.rows
+
+class Day04 : Day {
+    override fun part1(input: String): Any = solve(input, ::d04a)
+    override fun part2(input: String): Any = solve(input, ::d04b)
 }
 
-fun d04a(letters: List<String>, rowSize: Int, colSize: Int) {
+private fun solve(text: String, part: (List<String>, Int, Int) -> Int): Int {
+    val letters = text.rows()
+    val rowSize = letters.count()
+    val colSize = letters[0].count()
+    return part(letters, rowSize, colSize)
+}
+
+private fun d04a(letters: List<String>, rowSize: Int, colSize: Int): Int {
     var sum = 0
 
     for (x in 0..<rowSize) {
@@ -22,10 +31,10 @@ fun d04a(letters: List<String>, rowSize: Int, colSize: Int) {
         }
     }
 
-    require(sum == 2454)
+    return sum
 }
 
-fun d04b(letters: List<String>, rowSize: Int, colSize: Int) {
+private fun d04b(letters: List<String>, rowSize: Int, colSize: Int): Int {
     var sum = 0
 
     for (x in 0..<rowSize) {
@@ -44,7 +53,7 @@ fun d04b(letters: List<String>, rowSize: Int, colSize: Int) {
         }
     }
 
-    require(sum == 1858)
+    return sum
 }
 
 private fun List<String>.maybeGet(x: Int, y: Int, dir: Dir, offset: Int = 1): Char? =

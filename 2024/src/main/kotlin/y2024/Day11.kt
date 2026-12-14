@@ -1,14 +1,14 @@
-import kotlin.time.measureTime
+package y2024
 
-fun main(args: Array<String>) {
-    measureTime {
-        d11a()
-        d11b()
-    }.let { println("d11 completed in $it") }
+import aoc.Day
+import aoc.rows
+
+class Day11 : Day {
+    override fun part1(input: String): Any = d11a(input)
 }
 
-fun d11a() {
-    var stones = Reader.input("d11")[0].split(" ").map(String::toLong)
+private fun d11a(text: String): Int {
+    var stones = text.rows()[0].split(" ").map(String::toLong)
 
     repeat(25) { repeat ->
         println("Iterating $repeat")
@@ -30,12 +30,9 @@ fun d11a() {
     }
 
     val sum = stones.count()
-    require(sum == 217812)
+    return sum
 }
 
-fun d11b() {
-    val lines = Reader.input("d11")
-}
 
 fun Long.hasEvenNumberOfDigits(): Boolean {
     return toString().split("").filterNot(String::isBlank).size % 2 == 0

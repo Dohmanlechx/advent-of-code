@@ -1,4 +1,7 @@
-import kotlin.time.measureTime
+package y2024
+
+import aoc.Day
+import aoc.rows
 
 private const val WALL_P1 = '#'
 private const val BOX_P1 = 'O'
@@ -11,15 +14,12 @@ private var room_p2 = mutableListOf<String>()
 private val walls_P2 = mutableSetOf<Pair<Vector2, Vector2>>()
 private val boxes_P2 = mutableSetOf<Pair<Vector2, Vector2>>()
 
-fun main(args: Array<String>) {
-    measureTime {
-        d15a()
-        d15b()
-    }.let { println("d15 completed in $it") }
+class Day15 : Day {
+    override fun part1(input: String): Any = d15a(input)
 }
 
-fun d15a() {
-    val lines = Reader.input("d15", split = "\n\n")
+private fun d15a(text: String): Int {
+    val lines = text.rows("\n\n")
     val moves = lines[1].map { mapOf('<' to Dir.W, '^' to Dir.N, '>' to Dir.E, 'v' to Dir.S)[it] }.filterNotNull()
     val robot = Pusher()
 
@@ -40,11 +40,12 @@ fun d15a() {
     }
 
     val sum = boxes_P1.fold(0) { acc, it -> acc + 100 * it.y + it.x }
-    require(sum == 1492518)
+    return sum
 }
 
-fun d15b() {
-    val lines = Reader.example("d15", split = "\n\n")
+/** Unfinished part 2; it only ever ran on the example. */
+private fun d15b(example: String) {
+    val lines = example.rows("\n\n")
     val moves = lines[1].map { mapOf('<' to Dir.W, '^' to Dir.N, '>' to Dir.E, 'v' to Dir.S)[it] }.filterNotNull()
 
     room_p2 = lines[0].split("\n").map { line ->

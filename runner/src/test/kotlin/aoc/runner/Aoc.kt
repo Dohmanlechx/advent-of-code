@@ -73,3 +73,15 @@ fun runnerCommand(root: Path): List<String> = listOf(
     "-Daoc.root=$root",
     "aoc.runner.MainKt",
 )
+
+/** The Dart SDK the runner would use: AOC_DART if set, else `dart` on PATH. Null when there is none. */
+fun dartExecutable(): String? {
+    System.getenv("AOC_DART")?.let { return if (java.io.File(it).canExecute()) it else null }
+    val names = if (System.getProperty("os.name").lowercase().contains("win")) listOf("dart.exe", "dart.bat") else listOf("dart")
+    return (System.getenv("PATH") ?: "").split(java.io.File.pathSeparator)
+        .flatMap { dir -> names.map { java.io.File(dir, it) } }
+        .firstOrNull { it.isFile && it.canExecute() }?.absolutePath
+}
+
+/** Dart is optional: tests that need it are skipped, not failed, on a machine without it. */
+fun assumeDart() = org.junit.jupiter.api.Assumptions.assumeTrue(dartExecutable() != null, "Dart SDK not installed")

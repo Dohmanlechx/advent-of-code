@@ -89,10 +89,28 @@ class RunningTest {
     }
 
     @Test
-    fun `a day that declares a longer time limit gets it even with a short timeout`() {
+    fun `an explicit timeout wins over a day's declared time limit`() {
         val run = repo.run("1999", "8", "--timeout", "1")
-        assertContains(run.row(1999, 8, 1), "pass")
-        assertEquals(0, run.exitCode, run.out)
+        assertContains(run.row(1999, 8, 1), "timeout")
+    }
+
+    @Test
+    fun `a day that declares a time limit still runs normally`() {
+        assertContains(repo.run("1999", "8").row(1999, 8, 1), "pass")
+    }
+
+    @Test
+    fun `the Dart harness writes pure ASCII result lines`() {
+        assumeDart()
+        val dart = dartExecutable()!!
+        val p = ProcessBuilder(dart, "run", "bin/harness.dart", "1998", "2", repo.file("inputs/1998/02.txt").toString())
+            .directory(repo.file("1998").toFile()).start()
+        val bytes = p.inputStream.readAllBytes()
+        p.waitFor()
+        val lines = String(bytes, Charsets.UTF_8).lines().filter { it.startsWith("AOC-RESULT") }
+        assertTrue(lines.isNotEmpty(), String(bytes))
+        assertTrue(lines.all { l -> l.all { it.code < 128 } }, lines.joinToString("\n"))
+        assertEquals(PartResult.Ok(1, "\u2588\u2591\n\u2591\u2588", 0).answer, (ResultLine.parse(lines[0]) as PartResult.Ok).answer)
     }
 
     @Test
@@ -138,6 +156,7 @@ class RunningTest {
 
     @Test
     fun `a Dart day runs through the Dart harness`() {
+        assumeDart()
         val run = repo.run("1998", "1")
         assertContains(run.row(1998, 1, 1), "pass")
         assertContains(run.row(1998, 1, 2), "pass")

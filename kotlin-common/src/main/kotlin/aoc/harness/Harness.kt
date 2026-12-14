@@ -89,7 +89,8 @@ private fun jsonString(s: String): String = buildString {
         '\n' -> append("\\n")
         '\r' -> append("\\r")
         '\t' -> append("\\t")
-        else -> if (c < ' ') append("\\u%04x".format(c.code)) else append(c)
+        // Pure ASCII: the runner then reads the same answer whatever the console code page is (Windows).
+        else -> if (c < ' ' || c.code > 0x7e) append("\\u%04x".format(c.code)) else append(c)
     }
     append('"')
 }

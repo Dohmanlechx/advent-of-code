@@ -5,7 +5,7 @@ interface Day {
     fun part1(input: String): Any?
     fun part2(input: String): Any? = NotImplemented
 
-    /** A known-slow day can ask for more time than the runner's --timeout; null keeps the runner's limit. */
+    /** A known-slow day can ask for more time than the runner's 60 s default; an explicit --timeout still wins. */
     val timeoutSeconds: Long? get() = null
 }
 

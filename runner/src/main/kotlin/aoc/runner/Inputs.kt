@@ -64,7 +64,7 @@ class Inputs(private val repo: Repo, private val env: Map<String, String> = Syst
     }
 
     companion object {
-        const val USER_AGENT = "github.com/Dohmanlechx/AdventOfCode solution runner"
+        const val USER_AGENT = "github.com/Dohmanlechx/advent-of-code solution runner"
         const val TOKEN_HINT = "set the AOC_SESSION environment variable or put your adventofcode.com session cookie in .aoc-session at the repo root"
 
         /** Puzzles unlock at midnight US Eastern time, i.e. 05:00 UTC. */

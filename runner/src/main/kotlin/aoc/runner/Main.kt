@@ -12,7 +12,7 @@ data class Options(
     val year: Int? = null,
     val day: Int? = null,
     val all: Boolean = false,
-    val timeoutSeconds: Long = 60,
+    val timeoutSeconds: Long? = null,
     val accept: Boolean = false,
     val example: Int? = null,
 )
@@ -29,7 +29,7 @@ const val USAGE = """usage:
   aoc --all                   run every year
   aoc new <year> <day>        scaffold a day (and the year, if new)
 options:
-  --timeout <seconds>         stop a day after this long (default 60)
+  --timeout <seconds>         stop a day after this long (default 60, or the day's own limit)
   --accept                    save "new" answers as expected (year or day runs only)
   --example [<n>]             run a day on examples/<year>/<dd>[-n].txt"""
 
@@ -168,7 +168,7 @@ class App(val repo: Repo, private val terminal: Terminal) {
                 null -> PartRow(year.number, day, part, null, if (outcome.timedOut) Status.Timeout else Status.Error("crashed"), null)
             }
         }
-        if (outcome.timedOut) notes += "stopped after ${o.timeoutSeconds}s (change with --timeout)"
+        if (outcome.timedOut) notes += "stopped after ${outcome.limitSeconds}s (change with --timeout)"
         else if (outcome.results.size < 2) {
             notes += "process exited with code ${outcome.exitCode} before reporting every part"
             notes += outcome.stderrTail

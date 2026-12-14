@@ -18,10 +18,17 @@ Year  Day  Part  Answer                Status       Solve       Wall
    build (needs network once). The launchers always run on that JDK, whatever `java` is on your PATH.
 2. **Dart (optional)**, only for 2021: install the Dart SDK and make sure `dart` is on your PATH.
    Without it, 2021's days show as `skipped (dart not found)` and everything else still runs.
-3. **Your session cookie**, so missing inputs can be downloaded. Log in to adventofcode.com, copy the
-   value of the `session` cookie, and either:
-   - put it in a file named `.aoc-session` in the repo root (gitignored), or
-   - set the environment variable `AOC_SESSION` (it wins over the file).
+3. **Your session cookie**, so missing inputs can be downloaded:
+   1. Log in to adventofcode.com.
+   2. Open the browser's developer tools (Cmd+Opt+I on macOS, F12 on Windows) and find the site's cookies:
+      Chrome/Edge: Application > Cookies > `https://adventofcode.com`; Firefox and Safari: Storage > Cookies
+      (Safari needs Settings > Advanced > "Show features for web developers").
+   3. Copy the value of the `session` cookie (a long hex string) and either put it in a file named
+      `.aoc-session` in the repo root (gitignored), or set the environment variable `AOC_SESSION` (it wins
+      over the file).
+
+   The cookie expires after a while. When downloads start failing with an HTTP error (the runner then
+   says the token may have expired), repeat these steps to get a fresh one.
 
 Inputs are downloaded once to `inputs/<year>/<dd>.txt` (gitignored: AoC asks that inputs are not published)
 and never fetched again. Puzzles that are not released yet are never requested.
@@ -75,7 +82,8 @@ class Day01 : Day {
 ```
 
 `aoc.rows()` and `aoc.ints()` in `kotlin-common` help with parsing. `println` freely; the runner only reads
-its own result lines. A known-slow day can ask for more time with `override val timeoutSeconds = 600L`.
+its own result lines. A known-slow day can ask for more than the 60 s default with
+`override val timeoutSeconds = 600L` (an explicit `--timeout` still wins).
 
 ## Layout
 

@@ -113,6 +113,7 @@ class InteractiveTest {
 
     @Test
     fun `the menu offers all days of a year`() {
+        assumeDart()
         val run = repo.run(stdin = "1\n0\n\nq\n")
         assertContains(run.row(1998, 1, 1), "pass")
     }

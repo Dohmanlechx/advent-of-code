@@ -63,5 +63,7 @@ void _runPart(int part, Object? Function() solve) {
 
 void _report(Map<String, Object> result) {
   // Start on a fresh line in case the solution printed without a trailing newline.
-  stdout.write('\nAOC-RESULT ${jsonEncode(result)}\n');
+  // Pure ASCII: the runner then reads the same answer whatever the console code page is (Windows).
+  final json = jsonEncode(result).codeUnits.map((c) => c > 0x7e ? '\\u${c.toRadixString(16).padLeft(4, '0')}' : String.fromCharCode(c)).join();
+  stdout.write('\nAOC-RESULT $json\n');
 }

@@ -44,5 +44,7 @@ tasks.test {
     useJUnitPlatform()
     dependsOn(aocJava)
     systemProperty("aoc.fixtures", file("src/test/fixtures").absolutePath)
+    // ./gradlew test -Paoc.dart=/nonexistent simulates a machine without Dart.
+    providers.gradleProperty("aoc.dart").orNull?.let { environment("AOC_DART", it) }
     testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }

@@ -12,6 +12,7 @@ data class ProcessOutcome(
     val timedOut: Boolean,
     val exitCode: Int?,
     val stderrTail: List<String>,
+    val limitSeconds: Long,
 )
 
 sealed interface Launch {
@@ -37,18 +38,17 @@ class DayRunner(private val env: Map<String, String> = System.getenv()) {
         }
     }
 
-    fun run(launch: Launch.Command, timeoutSeconds: Long): ProcessOutcome {
+    fun run(launch: Launch.Command, explicitTimeout: Long?): ProcessOutcome {
         val start = System.nanoTime()
         val process = ProcessBuilder(launch.command).directory(launch.workDir.toFile()).start()
         process.outputStream.close()
         val results = java.util.concurrent.ConcurrentHashMap<Int, PartResult>()
-        val limitSeconds = java.util.concurrent.atomic.AtomicLong(timeoutSeconds)
+        val limitSeconds = java.util.concurrent.atomic.AtomicLong(effectiveTimeout(explicitTimeout, null, DEFAULT_TIMEOUT))
         val stderr = java.util.concurrent.ConcurrentLinkedDeque<String>()
         val outReader = Thread {
             process.inputStream.bufferedReader().forEachLine { line ->
                 ResultLine.parse(line)?.let { results[it.part] = it }
-                // A day may ask for more time than --timeout, never less.
-                ResultLine.parseLimit(line)?.let { s -> limitSeconds.accumulateAndGet(s, ::maxOf) }
+                ResultLine.parseLimit(line)?.let { s -> limitSeconds.set(effectiveTimeout(explicitTimeout, s, DEFAULT_TIMEOUT)) }
             }
         }.apply { isDaemon = true; start() }
         val errReader = Thread {
@@ -72,7 +72,7 @@ class DayRunner(private val env: Map<String, String> = System.getenv()) {
         }
         outReader.join(2000)
         errReader.join(2000)
-        return ProcessOutcome(results.toMap(), wall, !finished, if (finished) process.exitValue() else null, stderr.toList())
+        return ProcessOutcome(results.toMap(), wall, !finished, if (finished) process.exitValue() else null, stderr.toList(), limitSeconds.get())
     }
 
     /** The harness starts in the year folder, so relative entries (the launchers pass a relative lib wildcard) are made absolute. */
@@ -93,7 +93,11 @@ class DayRunner(private val env: Map<String, String> = System.getenv()) {
 
     companion object {
         const val HARNESS_MAIN = "aoc.harness.HarnessKt"
+        const val DEFAULT_TIMEOUT = 60L
         private const val STDERR_TAIL = 8
         private val POLL_NANOS = TimeUnit.MILLISECONDS.toNanos(200)
     }
 }
+
+/** The time limit for one day: an explicit --timeout always wins; otherwise a known-slow day may ask for more than the default. */
+fun effectiveTimeout(explicit: Long?, declared: Long?, default: Long): Long = explicit ?: maxOf(default, declared ?: 0)

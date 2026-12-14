@@ -88,6 +88,29 @@ class ResultLineTest {
     }
 }
 
+class ProtocolEncodingTest {
+    @Test
+    fun `result lines are pure ASCII so any console code page decodes them the same`() {
+        val line = aoc.harness.resultLine(2, "ok", answer = "\u2588\u2591\n\u00e9", nanos = 1)
+        kotlin.test.assertTrue(line.all { it.code < 128 }, line)
+        assertEquals(PartResult.Ok(2, "\u2588\u2591\n\u00e9", 1), ResultLine.parse(line))
+    }
+}
+
+class TimeLimitTest {
+    @Test
+    fun `an explicit timeout always wins`() {
+        assertEquals(5, effectiveTimeout(explicit = 5, declared = 600, default = 60))
+    }
+
+    @Test
+    fun `without an explicit timeout a day may ask for more than the default, never less`() {
+        assertEquals(600, effectiveTimeout(explicit = null, declared = 600, default = 60))
+        assertEquals(60, effectiveTimeout(explicit = null, declared = 10, default = 60))
+        assertEquals(60, effectiveTimeout(explicit = null, declared = null, default = 60))
+    }
+}
+
 class DurationFormatTest {
     @Test
     fun `picks a readable unit`() {

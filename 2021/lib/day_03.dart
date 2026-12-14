@@ -1,12 +1,15 @@
-import 'reader.dart';
+import 'package:aoc_common/aoc.dart';
 
-void main() async {
-  await part01();
-  await part02();
+class Day03 extends Day {
+  @override
+  Object? part1(String input) => part01(input);
+
+  @override
+  Object? part2(String input) => part02(input);
 }
 
-Future<void> part01() async {
-  final report = await readFile('03');
+Object? part01(String text) {
+  final report = rows(text);
   var gamma = '';
 
   for (var i = 0; i < report.bitCount; i++) {
@@ -15,12 +18,12 @@ Future<void> part01() async {
 
   final epsilon = gamma.inverted;
   final res = gamma.toDecimal * epsilon.toDecimal;
-  assert(res == 2640986);
+  return res;
 }
 
-Future<void> part02() async {
-  var reportGenerator = await readFile('03');
-  var reportScrubber = await readFile('03');
+Object? part02(String text) {
+  var reportGenerator = rows(text);
+  var reportScrubber = rows(text);
 
   for (var i = 0; i < reportGenerator.bitCount; i++) {
     if (reportGenerator.length > 1) {
@@ -39,7 +42,7 @@ Future<void> part02() async {
   }
 
   final res = reportGenerator.first.toDecimal * reportScrubber.first.toDecimal;
-  assert(res == 6822109);
+  return res;
 }
 
 extension StringExts on String {
@@ -49,7 +52,7 @@ extension StringExts on String {
 }
 
 extension ListStringExts on List<String> {
-  int get bitCount => first.length - 1;
+  int get bitCount => first.length;
 
   int countOf(int index, String c) =>
       map((e) => e[index]).where((e) => e == c).length;

@@ -1,12 +1,15 @@
-import 'reader.dart';
+import 'package:aoc_common/aoc.dart';
 
-void main() async {
-  await part01();
-  await part02();
+class Day02 extends Day {
+  @override
+  Object? part1(String input) => part01(input);
+
+  @override
+  Object? part2(String input) => part02(input);
 }
 
-Future<void> part01() async {
-  final input = await readFile('02');
+Object? part01(String text) {
+  final input = rows(text);
   var horizontal = 0;
   var depth = 0;
 
@@ -29,11 +32,11 @@ Future<void> part01() async {
 
   final res = horizontal * depth;
 
-  assert(res == 2073315);
+  return res;
 }
 
-Future<void> part02() async {
-  final input = await readFile('02');
+Object? part02(String text) {
+  final input = rows(text);
   var horizontal = 0;
   var depth = 0;
   var aim = 0;
@@ -58,5 +61,5 @@ Future<void> part02() async {
 
   final res = horizontal * depth;
 
-  assert(res == 1840311528);
+  return res;
 }

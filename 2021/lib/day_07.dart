@@ -1,16 +1,23 @@
 import 'dart:math';
 
-import 'reader.dart';
+import 'package:aoc_common/aoc.dart';
 
-void main() async {
-  final input = await readFile('07', ',');
-  final crabs = input.map((e) => int.parse(e)).toList()..sort();
-  final positions = [for (var i = crabs.first; i < crabs.last; i++) i];
+class Day07 extends Day {
+  @override
+  Object? part1(String input) => part01(_crabs(input), _positions(input));
 
-  final p1 = part01(crabs, positions);
-  final p2 = part02(crabs, positions);
-  assert(p1 == 328262);
-  assert(p2 == 90040997);
+  @override
+  Object? part2(String input) => part02(_crabs(input), _positions(input));
+}
+
+List<int> _crabs(String text) {
+  final input = rows(text, ',');
+  return input.map((e) => int.parse(e)).toList()..sort();
+}
+
+List<int> _positions(String text) {
+  final crabs = _crabs(text);
+  return [for (var i = crabs.first; i < crabs.last; i++) i];
 }
 
 int part01(

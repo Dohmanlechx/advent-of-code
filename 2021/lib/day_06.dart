@@ -1,14 +1,15 @@
-import 'reader.dart';
+import 'package:aoc_common/aoc.dart';
 
-void main() async {
-  final p1 = await calculateFish(80);
-  final p2 = await calculateFish(256);
-  assert(p1 == 379114);
-  assert(p2 == 1702631502303);
+class Day06 extends Day {
+  @override
+  Object? part1(String input) => calculateFish(input, 80);
+
+  @override
+  Object? part2(String input) => calculateFish(input, 256);
 }
 
-Future<int> calculateFish(int days) async {
-  final input = await readFile('06', ',');
+int calculateFish(String text, int days) {
+  final input = rows(text, ',');
 
   var fishList = input.map((e) => int.parse(e)).toList();
 

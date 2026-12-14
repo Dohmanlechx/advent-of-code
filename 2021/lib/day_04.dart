@@ -1,18 +1,21 @@
-import 'reader.dart';
+import 'package:aoc_common/aoc.dart';
 
-void main() async {
-  final boards = await boardsAfterBingoSession();
-  final firstBingo = boards.first;
-  final lastBingo = boards.last;
+class Day04 extends Day {
+  @override
+  Object? part1(String input) {
+    final firstBingo = boardsAfterBingoSession(input).first;
+    return firstBingo.sumOfUnmarked() * firstBingo.bingoDraw!;
+  }
 
-  final part1 = firstBingo.sumOfUnmarked() * firstBingo.bingoDraw!;
-  assert(part1 == 32844);
-  final part2 = lastBingo.sumOfUnmarked() * lastBingo.bingoDraw!;
-  assert(part2 == 4920);
+  @override
+  Object? part2(String input) {
+    final lastBingo = boardsAfterBingoSession(input).last;
+    return lastBingo.sumOfUnmarked() * lastBingo.bingoDraw!;
+  }
 }
 
-Future<List<Board>> boardsAfterBingoSession() async {
-  final input = await readFile('04', '\r\n\r\n');
+List<Board> boardsAfterBingoSession(String text) {
+  final input = rows(text, '\n\n');
   final draws = input.first.split(',').map((e) => int.parse(e));
   final boards = input.skip(1).map((e) => Board.fromInput(e)).toList();
 
@@ -55,7 +58,7 @@ class Board {
 
   factory Board.fromInput(String input) {
     final numbersFromInput = input
-        .replaceAll('\r\n', ' ')
+        .replaceAll('\n', ' ')
         .split(' ')
         .where((e) => e.isNotEmpty)
         .map((e) => int.parse(e))

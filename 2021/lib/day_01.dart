@@ -1,12 +1,15 @@
-import 'reader.dart';
+import 'package:aoc_common/aoc.dart';
 
-void main() async {
-  await part01();
-  await part02();
+class Day01 extends Day {
+  @override
+  Object? part1(String input) => part01(input);
+
+  @override
+  Object? part2(String input) => part02(input);
 }
 
-Future<void> part01() async {
-  final input = await readFile('01');
+Object? part01(String text) {
+  final input = rows(text);
   final depths = input.map((e) => int.parse(e)).toList();
   var increments = 0;
 
@@ -16,11 +19,11 @@ Future<void> part01() async {
     }
   }
 
-  assert(increments == 1665);
+  return increments;
 }
 
-Future<void> part02() async {
-  final input = await readFile('01');
+Object? part02(String text) {
+  final input = rows(text);
   final depths = input.map((e) => int.parse(e)).toList();
   var increments = 0;
 
@@ -32,5 +35,5 @@ Future<void> part02() async {
     }
   }
 
-  assert(increments == 1702);
+  return increments;
 }

@@ -1,13 +1,14 @@
 import 'dart:math';
 
-import 'reader.dart';
+import 'package:aoc_common/aoc.dart';
 
-void main() async {
-  await part01();
+class Day05 extends Day {
+  @override
+  Object? part1(String input) => part01(input);
 }
 
-Future<void> part01() async {
-  final input = await readFile('05');
+Object? part01(String text) {
+  final input = rows(text);
 
   var coordinates = <Coordinate>[];
 
@@ -41,7 +42,7 @@ Future<void> part01() async {
 
   final res = coordinates.where((e) => e.count >= 2).length;
 
-  assert(res == 4728);
+  return res;
 }
 
 class Vent {

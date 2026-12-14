@@ -1,13 +1,10 @@
 name: Advent_of_Code_2021
-description: A sample command-line application.
-# version: 1.0.0
-# homepage: https://www.example.com
+description: Advent of Code 2021 solutions in Dart, run by the repo's aoc runner.
+publish_to: none
 
 environment:
-  sdk: '>=2.12.0 <3.0.0'
+  sdk: '>=3.0.0 <4.0.0'
 
-#dependencies:
-#  path: ^1.7.0
-
-dev_dependencies:
-  test: ^1.14.4
+dependencies:
+  aoc_common:
+    path: ../dart-common

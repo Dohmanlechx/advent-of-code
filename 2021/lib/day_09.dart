@@ -1,14 +1,12 @@
-import 'package:Advent_of_Code_2021/reader.dart';
+import 'package:aoc_common/aoc.dart';
 
-void main() async {
-  final p1 = await part01();
-  final p2 = await part02();
-  assert(p1 == 496);
-  // assert(p2 == 1043697);
+class Day09 extends Day {
+  @override
+  Object? part1(String input) => part01(input);
 }
 
-Future<int> part01() async {
-  final input = await readFile('09');
+int part01(String text) {
+  final input = rows(text);
   final heightMap = List.generate(input.length, (index) => <int>[]);
 
   for (var i = 0; i < input.length; i++) {
@@ -54,8 +52,4 @@ Future<int> part01() async {
   return lowestPoints
       .map((e) => e = e + 1)
       .reduce((a, b) => a + b);
-}
-
-Future<int> part02() async {
-  return 0;
 }

@@ -1,27 +1,27 @@
-import 'package:Advent_of_Code_2021/reader.dart';
+import 'package:aoc_common/aoc.dart';
 
-void main() async {
-  final p1 = await part01();
-  final p2 = await part02();
-  assert(p1 == 416);
-  assert(p2 == 1043697);
+class Day08 extends Day {
+  @override
+  Object? part1(String input) => part01(input);
+
+  @override
+  Object? part2(String input) => part02(input);
 }
 
-Future<int> part01() async {
-  final input = await readFile('08');
+int part01(String text) {
+  final input = rows(text);
   final uniques = <int, int>{2: 1, 4: 4, 3: 7, 7: 8};
   final res = input
       .map((e) => e.split(' | ').last)
-      .join()
-      .replaceAll('\r', ' ')
+      .join(' ')
       .split(' ')
       .where((e) => uniques[e.length] != null)
       .length;
   return res;
 }
 
-Future<int> part02() async {
-  final input = await readFile('08');
+int part02(String text) {
+  final input = rows(text);
   final decodedOutputValues = <int>[];
 
   for (var entry in input.map((e) => e.replaceAll('\r', ' '))) {

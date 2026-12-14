@@ -1,18 +1,20 @@
-import 'package:Advent_of_Code_2021/reader.dart';
+import 'package:aoc_common/aoc.dart';
 
 class Solution {
   int? p1;
   int? p2;
 }
 
-void main() async {
-  final solution = await bothParts();
-  assert(solution.p1 == 388713);
-  assert(solution.p2 == 3539961434);
+class Day10 extends Day {
+  @override
+  Object? part1(String input) => bothParts(input).p1;
+
+  @override
+  Object? part2(String input) => bothParts(input).p2;
 }
 
-Future<Solution> bothParts() async {
-  final input = await readFile('10');
+Solution bothParts(String text) {
+  final input = rows(text);
   final solution = Solution();
 
   var illegalChars = <String>[];

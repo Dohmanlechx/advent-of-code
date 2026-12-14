@@ -18,6 +18,9 @@ class NotImplemented {
   const NotImplemented._();
 }
 
+/// Splits the input on [separator]; items are not trimmed (2021's reader did not trim either).
+List<String> rows(String input, [String separator = '\n']) => input.split(separator);
+
 /// Runs one day. [days] maps day numbers to constructors - Dart has no reflection, so this is the year's registry.
 void runHarness(Map<int, Day Function()> days, List<String> args) {
   if (args.length != 3) {

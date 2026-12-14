@@ -1,8 +1,16 @@
-import FileReader.inputFromDay
+package y2020
+
+import aoc.Day
+import aoc.rows
+
+class Day16 : Day {
+    override fun part1(input: String): Any? = Day16TicketTranslation(input).solveFirstPart()
+    override fun part2(input: String): Any? = Day16TicketTranslation(input).solveSecondPart()
+}
 
 typealias Ticket = List<Int>
 
-object Day16TicketTranslation {
+private class Day16TicketTranslation(private val text: String) {
     data class Category(
         var fieldIndex: Int = -1,
         val name: String,
@@ -35,7 +43,7 @@ object Day16TicketTranslation {
 
     private val categories: List<Category> =
         mutableListOf<Category>().also { categories ->
-            inputFromDay(16, splitBy = "\n\r")
+            text.rows("\n\n", collapse = false)
                 .first()
                 .split("\n")
                 .forEach { row ->
@@ -50,18 +58,18 @@ object Day16TicketTranslation {
         }
 
     private val myTicket: Ticket =
-        inputFromDay(16, splitBy = "your ticket:")
+        text.rows("your ticket:", collapse = false)
             .last()
-            .split("\n\r")
+            .split("\n\n")
             .first()
             .split(",")
             .map { it.filter(Char::isDigit).toInt() }
 
 
     private val nearbyTickets: List<Ticket> =
-        inputFromDay(16, splitBy = "nearby tickets:")
+        text.rows("nearby tickets:", collapse = false)
             .last()
-            .split("\r\n")
+            .split("\n")
             .map { row -> row.split(",").map { it.toInt() } }
 
     private fun isInRange(field: Int, category: Category): Boolean =

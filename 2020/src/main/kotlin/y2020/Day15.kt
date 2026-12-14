@@ -1,9 +1,17 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day15RambunctiousRecitation {
+import aoc.Day
+import aoc.rows
+
+class Day15 : Day {
+    override fun part1(input: String): Any? = Day15RambunctiousRecitation(input).solve(2020)
+    override fun part2(input: String): Any? = Day15RambunctiousRecitation(input).solve(30_000_000)
+}
+
+private class Day15RambunctiousRecitation(private val text: String) {
     fun solve(untilTurn: Int): Int {
         val startingNumbers: List<Int> =
-            inputFromDay(15)[0].split(",").map(String::toInt)
+            text.rows(collapse = false)[0].split(",").map(String::toInt)
 
         val memory: HashMap<Int, Int> =
             HashMap<Int, Int>().also { startingNumbers.forEachIndexed { index, i -> it[i] = index + 1 } }

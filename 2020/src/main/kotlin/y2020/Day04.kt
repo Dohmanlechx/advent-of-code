@@ -1,15 +1,23 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day04PassportProcessing {
+import aoc.Day
+import aoc.rows
+
+class Day04 : Day {
+    override fun part1(input: String): Any? = Day04PassportProcessing(input).solveFirstPart()
+    override fun part2(input: String): Any? = Day04PassportProcessing(input).solveSecondPart()
+}
+
+private class Day04PassportProcessing(private val text: String) {
     fun solveFirstPart(): Int {
-        return inputFromDay(4, splitBy = "\n\r")
+        return text.rows("\n\n", collapse = false)
             .map(String::toPassport)
             .filter(Passport::isValid)
             .size
     }
 
     fun solveSecondPart(): Int {
-        return inputFromDay(4, splitBy = "\n\r")
+        return text.rows("\n\n", collapse = false)
             .map(String::toPassport)
             .filter(Passport::isValidPartTwo)
             .size
@@ -19,7 +27,7 @@ object Day04PassportProcessing {
 /// ----- Extensions -----
 
 private fun String.toPassport(): Passport {
-    val attributes = this.replace(" ", "\r\n").split("\r\n")
+    val attributes = this.replace(" ", "\n").split("\n")
 
     fun List<String>.findAttribute(attr: String) =
         this.find { it.contains(attr) }?.split(":")?.last()

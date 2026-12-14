@@ -1,7 +1,14 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day10AdapterArray {
-    private val adapters = inputFromDay(10).map(String::toInt).sorted()
+import aoc.Day
+import aoc.rows
+
+class Day10 : Day {
+    override fun part1(input: String): Any? = Day10AdapterArray(input).solveFirstPart()
+}
+
+private class Day10AdapterArray(private val text: String) {
+    private val adapters = text.rows(collapse = false).map(String::toInt).sorted()
 
     fun solveFirstPart(): Int {
         var oneStepDiffs = 1

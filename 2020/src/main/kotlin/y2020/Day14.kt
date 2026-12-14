@@ -1,10 +1,17 @@
-import FileReader.inputFromDay
+package y2020
+
+import aoc.Day
+import aoc.rows
+
+class Day14 : Day {
+    override fun part1(input: String): Any? = Day14DockingData(input).solveFirstPart()
+}
 
 /// Solution strongly inspired from Reddit
 
-object Day14DockingData {
+private class Day14DockingData(private val text: String) {
     private val memory: MutableMap<Long, Long> = mutableMapOf()
-    private val input = inputFromDay(14)
+    private val input = text.rows(collapse = false)
 
     fun solveFirstPart(): Long {
         var mask = CharArray(36) { 'X' }.toString()

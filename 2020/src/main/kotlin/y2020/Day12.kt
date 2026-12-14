@@ -1,7 +1,15 @@
-import FileReader.inputFromDay
+package y2020
+
+import aoc.Day
+import aoc.rows
 import kotlin.math.abs
 
-object Day12RainRisk {
+class Day12 : Day {
+    override fun part1(input: String): Any? = Day12RainRisk(input).solve(isFirstPart = true)
+    override fun part2(input: String): Any? = Day12RainRisk(input).solve(isFirstPart = false)
+}
+
+private class Day12RainRisk(private val text: String) {
     data class Ship(
         var x: Int = 0,
         var y: Int = 0,
@@ -18,7 +26,7 @@ object Day12RainRisk {
 
     fun solve(isFirstPart: Boolean): Int {
         ship = Ship()
-        inputFromDay(12).forEach { handleAction(it, isShip = isFirstPart) }
+        text.rows(collapse = false).forEach { handleAction(it, isShip = isFirstPart) }
         return abs(ship.x) + abs(ship.y)
     }
 

@@ -1,13 +1,21 @@
-import FileReader.inputFromDay
+package y2020
+
+import aoc.Day
+import aoc.rows
+
+class Day07 : Day {
+    override fun part1(input: String): Any? = Day07HandyHaversacks(input).solveFirstPart()
+    override fun part2(input: String): Any? = Day07HandyHaversacks(input).solveSecondPart()
+}
 
 typealias Parent = String
 typealias Child = String
 typealias Children = List<String>
 
-object Day07HandyHaversacks {
-    private const val SHINY_GOLD = "shinygold"
+private class Day07HandyHaversacks(private val text: String) {
+    private val SHINY_GOLD = "shinygold"
 
-    private val bags = inputFromDay(7)
+    private val bags = text.rows(collapse = false)
     private val bagsMap = mutableMapOf<Parent, Children>()
 
     init {

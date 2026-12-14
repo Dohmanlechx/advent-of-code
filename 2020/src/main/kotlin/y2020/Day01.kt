@@ -1,8 +1,16 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day01ReportRepair {
+import aoc.Day
+import aoc.rows
+
+class Day01 : Day {
+    override fun part1(input: String): Any? = Day01ReportRepair(input).solveFirstPart()
+    override fun part2(input: String): Any? = Day01ReportRepair(input).solveSecondPart()
+}
+
+private class Day01ReportRepair(private val text: String) {
     fun solveFirstPart(): Int {
-        val numbers: List<Int> = inputFromDay(1).map(String::toInt)
+        val numbers: List<Int> = text.rows(collapse = false).map(String::toInt)
 
         numbers.forEachIndexed { i, n1 ->
             val numbersWithoutCurrent = numbers.toMutableList().apply { removeAt(i) }
@@ -18,7 +26,7 @@ object Day01ReportRepair {
     }
 
     fun solveSecondPart(): Int {
-        val numbers: List<Int> = this.inputFromDay(1).map(String::toInt)
+        val numbers: List<Int> = text.rows(collapse = false).map(String::toInt)
 
         numbers.forEachIndexed { i, _ ->
             numbers.forEachIndexed { j, _ ->

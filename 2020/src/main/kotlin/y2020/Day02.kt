@@ -1,10 +1,18 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day02PasswordPhilosophy {
+import aoc.Day
+import aoc.rows
+
+class Day02 : Day {
+    override fun part1(input: String): Any? = Day02PasswordPhilosophy(input).solve(Day02PasswordPhilosophy.Part.FIRST)
+    override fun part2(input: String): Any? = Day02PasswordPhilosophy(input).solve(Day02PasswordPhilosophy.Part.SECOND)
+}
+
+private class Day02PasswordPhilosophy(private val text: String) {
     enum class Part { FIRST, SECOND }
 
     fun solve(part: Part): Int {
-        val entries: List<String> = inputFromDay(2)
+        val entries: List<String> = text.rows(collapse = false)
 
         var validPasswordsCount = 0
 

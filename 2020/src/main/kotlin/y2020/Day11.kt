@@ -1,9 +1,17 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day11SeatingSystem {
+import aoc.Day
+import aoc.rows
+
+class Day11 : Day {
+    override fun part1(input: String): Any? = Day11SeatingSystem(input).solve(Day11SeatingSystem.Part.FIRST)
+    override fun part2(input: String): Any? = Day11SeatingSystem(input).solve(Day11SeatingSystem.Part.SECOND)
+}
+
+private class Day11SeatingSystem(private val text: String) {
     enum class Part { FIRST, SECOND }
 
-    private val seatRows = inputFromDay(11)
+    private val seatRows = text.rows(collapse = false)
 
     private val xSize = seatRows.size
     private val ySize = seatRows.first().length

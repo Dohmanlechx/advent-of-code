@@ -1,8 +1,15 @@
-import FileReader.inputFromDay
+package y2020
+
+import aoc.Day
+import aoc.rows
+
+class Day22 : Day {
+    override fun part1(input: String): Any? = Day22CrabCombat(input).solveFirstPart()
+}
 
 typealias Card = Int
 
-object Day22CrabCombat {
+private class Day22CrabCombat(private val text: String) {
     fun solveFirstPart(): Int {
         val p1Cards: MutableList<Card> = generateCardsOfPlayer(1)
         val p2Cards: MutableList<Card> = generateCardsOfPlayer(2)
@@ -22,7 +29,7 @@ object Day22CrabCombat {
     }
 
     private fun generateCardsOfPlayer(i: Int): MutableList<Card> =
-        inputFromDay(22, splitBy = "\n\r")[i - 1]
+        text.rows("\n\n", collapse = false)[i - 1]
             .split("\n")
             .drop(1)
             .map { it.filter(Char::isDigit).toInt() }

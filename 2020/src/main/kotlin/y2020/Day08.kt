@@ -1,6 +1,14 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day08HandheldHalting {
+import aoc.Day
+import aoc.rows
+
+class Day08 : Day {
+    override fun part1(input: String): Any? = Day08HandheldHalting(input).solveFirstPart()
+    override fun part2(input: String): Any? = Day08HandheldHalting(input).solveSecondPart()
+}
+
+private class Day08HandheldHalting(private val text: String) {
     data class Operation(
         var action: String,
         var steps: Int,
@@ -8,7 +16,7 @@ object Day08HandheldHalting {
     )
 
     private val originalOperations: List<Operation>
-        get() = inputFromDay(8).mapToOperations()
+        get() = text.rows(collapse = false).mapToOperations()
 
     fun solveFirstPart() =
         runProgram(originalOperations, getAccumulatorEvenIfCrash = true)

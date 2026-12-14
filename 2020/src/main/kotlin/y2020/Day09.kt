@@ -1,8 +1,16 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day09EncodingError {
-    private val numbers = inputFromDay(9).map(String::toLong)
-    private const val preambleLength = 25
+import aoc.Day
+import aoc.rows
+
+class Day09 : Day {
+    override fun part1(input: String): Any? = Day09EncodingError(input).solveFirstPart()
+    override fun part2(input: String): Any? = Day09EncodingError(input).solveSecondPart()
+}
+
+private class Day09EncodingError(private val text: String) {
+    private val numbers = text.rows(collapse = false).map(String::toLong)
+    private val preambleLength = 25
 
     fun solveFirstPart(): Long {
         for (i in preambleLength until numbers.size) {

@@ -1,15 +1,22 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day13ShuttleSearch {
+import aoc.Day
+import aoc.rows
+
+class Day13 : Day {
+    override fun part1(input: String): Any? = Day13ShuttleSearch(input).solveFirstPart()
+}
+
+private class Day13ShuttleSearch(private val text: String) {
     data class Bus(
         val id: Int,
         var departures: MutableList<Long> = mutableListOf(0),
         var step: Long = -1
     )
 
-    private val nowTimestamp = inputFromDay(13)[0].toInt()
+    private val nowTimestamp = text.rows(collapse = false)[0].toInt()
 
-    private val buses = inputFromDay(13)[1]
+    private val buses = text.rows(collapse = false)[1]
         .split(",")
         .mapIndexedNotNull { index, str ->
             if (str == "x") null else Bus(id = str.toInt(), step = index.toLong())

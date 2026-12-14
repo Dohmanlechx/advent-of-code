@@ -1,6 +1,14 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day05BinaryBoarding {
+import aoc.Day
+import aoc.rows
+
+class Day05 : Day {
+    override fun part1(input: String): Any? = Day05BinaryBoarding(input).solveFirstPart()
+    override fun part2(input: String): Any? = Day05BinaryBoarding(input).solveSecondPart()
+}
+
+private class Day05BinaryBoarding(private val text: String) {
     fun solveFirstPart() = generateSeatIds().maxOrNull()
 
     fun solveSecondPart(): Int {
@@ -16,7 +24,7 @@ object Day05BinaryBoarding {
     }
 
     private fun generateSeatIds(): List<Int> {
-        val entries = inputFromDay(5)
+        val entries = text.rows(collapse = false)
         val seatIds = mutableListOf<Int>()
 
         for (entry in entries) {

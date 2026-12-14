@@ -1,6 +1,14 @@
-import FileReader.inputFromDay
+package y2020
 
-object Day03TobogganTrajectory {
+import aoc.Day
+import aoc.rows
+
+class Day03 : Day {
+    override fun part1(input: String): Any? = Day03TobogganTrajectory(input).solveFirstPart()
+    override fun part2(input: String): Any? = Day03TobogganTrajectory(input).solveSecondPart()
+}
+
+private class Day03TobogganTrajectory(private val text: String) {
     fun solveFirstPart() =
         countTrees(stepDown = 1, stepRight = 3)
 
@@ -12,7 +20,7 @@ object Day03TobogganTrajectory {
                 countTrees(2, 1)
 
     private fun countTrees(stepDown: Int, stepRight: Int): Long {
-        val entries: List<List<Char>> = inputFromDay(3).map(String::toList)
+        val entries: List<List<Char>> = text.rows(collapse = false).map(String::toList)
 
         val rowMaxIndex = entries.size - 1
         val columnMaxIndex = entries.first().size - 1

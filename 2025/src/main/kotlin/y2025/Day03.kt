@@ -1,15 +1,20 @@
+package y2025
+
+import aoc.Day
+import aoc.rows
+
 data class Battery(
     val value: Int,
     val index: Int
 )
 
-fun main() {
-    require(solve(2) == 17278L)
-    require(solve(12) == 171528556468625L)
+class Day03 : Day {
+    override fun part1(input: String): Any? = solve(input, 2)
+    override fun part2(input: String): Any? = solve(input, 12)
 }
 
-private fun solve(count: Int): Long {
-    return Reader.input("d03")
+private fun solve(text: String, count: Int): Long {
+    return text.rows()
         .fold(0L) { acc, bank ->
             val batteries = bank.toBatteries().withIndex().map { Battery(it.value, it.index) }
             var joltage = ""

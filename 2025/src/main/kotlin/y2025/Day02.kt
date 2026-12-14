@@ -1,10 +1,15 @@
-fun main() {
-    solve(false)
-    solve(true)
+package y2025
+
+import aoc.Day
+import aoc.rows
+
+class Day02 : Day {
+    override fun part1(input: String): Any? = solve(input, false)
+    override fun part2(input: String): Any? = solve(input, true)
 }
 
-private fun solve(p2: Boolean) {
-    val ranges = Reader.input("d02", ",")
+private fun solve(text: String, p2: Boolean): Long {
+    val ranges = text.rows(",")
         .map { LongRange(it.substringBefore("-").toLong(), it.substringAfter("-").toLong()) }
 
     var res = 0L
@@ -30,5 +35,5 @@ private fun solve(p2: Boolean) {
         }
     }
 
-    require((!p2 && res == 12599655151) || (p2 && res == 20942028255))
+    return res
 }

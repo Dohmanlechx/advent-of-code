@@ -1,11 +1,16 @@
+package y2025
+
+import aoc.Day
+import aoc.rows
+
 typealias Button = List<Int>
 
-fun main() {
-    require(solveP1() == 494)
+class Day10 : Day {
+    override fun part1(input: String): Any? = solveP1(input)
 }
 
-private fun solveP1(): Int {
-    val input = Reader.input("d10")
+private fun solveP1(text: String): Int {
+    val input = text.rows()
     val machines = input.map { line -> line.drop(1).substringBefore("]").map { it == '#' } }
     val buttonsList = input.map { line ->
         line.split(" ")
@@ -38,9 +43,6 @@ private fun solveP1(): Int {
     return totalPresses
 }
 
-private fun solveP2(): Long {
-    return 0L
-}
 
 private fun possibilities(
     graph: Map<Button, List<Button>>,

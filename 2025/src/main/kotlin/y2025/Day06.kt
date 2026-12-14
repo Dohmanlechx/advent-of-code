@@ -1,10 +1,15 @@
-fun main() {
-    require(solveP1() == 6209956042374)
-    require(solveP2() == 12608160008022)
+package y2025
+
+import aoc.Day
+import aoc.rows
+
+class Day06 : Day {
+    override fun part1(input: String): Any? = solveP1(input)
+    override fun part2(input: String): Any? = solveP2(input)
 }
 
-private fun solveP1(): Long {
-    val input = Reader.input("d06")
+private fun solveP1(text: String): Long {
+    val input = text.rows()
     val nums = input.dropLast(1).toNumbers()
     val ops = input.last().split(" ")
     val h = nums.count()
@@ -25,8 +30,8 @@ private fun solveP1(): Long {
     }
 }
 
-private fun solveP2(): Long {
-    val input = Reader.input("d06", trim = false)
+private fun solveP2(text: String): Long {
+    val input = text.rows(trim = false)
     val digits = mutableListOf<Long>()
     var w = input.maxOf(String::count) - 1
     var res = 0L

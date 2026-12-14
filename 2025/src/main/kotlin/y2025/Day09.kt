@@ -1,10 +1,15 @@
-fun main() {
-    require(solveP1() == 4750092396L)
-    require(solveP2() == 1468516555L)
+package y2025
+
+import aoc.Day
+import aoc.rows
+
+class Day09 : Day {
+    override fun part1(input: String): Any? = solveP1(input)
+    override fun part2(input: String): Any? = solveP2(input)
 }
 
-private fun solveP1(): Long {
-    val input = Reader.input("d09")
+private fun solveP1(text: String): Long {
+    val input = text.rows()
     val tiles = input.map { Tile(it.split(",")[0].toLong(), it.split(",")[1].toLong()) }
     var biggestArea = 0L
 
@@ -22,7 +27,7 @@ private fun solveP1(): Long {
     return biggestArea
 }
 
-private fun solveP2(): Long {
+private fun solveP2(text: String): Long {
     val divide = 300L
 
     //
@@ -34,7 +39,7 @@ private fun solveP2(): Long {
     //
     // Parse input into tiles.
     //
-    val input = Reader.input("d09")
+    val input = text.rows()
     val tiles = input
         .mapIndexed { index, it ->
             val x = it.split(",")[0].toLong()

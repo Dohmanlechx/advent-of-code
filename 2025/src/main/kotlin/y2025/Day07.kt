@@ -1,10 +1,14 @@
-fun main() {
-    require(solveP1() == 1609)
-    println(solveP2())
+package y2025
+
+import aoc.Day
+import aoc.rows
+
+class Day07 : Day {
+    override fun part1(input: String): Any? = solveP1(input)
 }
 
-private fun solveP1(): Int {
-    val grid = Reader.input("d07").reversed().map { it.toCharArray() }.toTypedArray()
+private fun solveP1(text: String): Int {
+    val grid = text.rows().reversed().map { it.toCharArray() }.toTypedArray()
     val w = grid[0].size
     val h = grid.size
 
@@ -21,9 +25,6 @@ private fun solveP1(): Int {
     return res
 }
 
-private fun solveP2(): Long {
-    return 0L
-}
 
 private fun isSplit(
     x: Int,

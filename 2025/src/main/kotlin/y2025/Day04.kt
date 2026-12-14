@@ -1,10 +1,15 @@
-fun main() {
-    require(solve(false) == 1367)
-    require(solve(true) == 9144)
+package y2025
+
+import aoc.Day
+import aoc.rows
+
+class Day04 : Day {
+    override fun part1(input: String): Any? = solve(input, false)
+    override fun part2(input: String): Any? = solve(input, true)
 }
 
-private fun solve(p2: Boolean): Int {
-    val grid = Reader.input("d04").reversed().map { it.toCharArray() }.toTypedArray()
+private fun solve(text: String, p2: Boolean): Int {
+    val grid = text.rows().reversed().map { it.toCharArray() }.toTypedArray()
     val max = grid.lastIndex
     var res = 0
 

@@ -1,16 +1,20 @@
+package y2025
+
+import aoc.Day
+import aoc.rows
 import kotlin.math.abs
 import kotlin.math.sqrt
 import kotlin.math.pow
 
 typealias Circuit = Set<Box>
 
-fun main() {
-    require(solve(false) == 63920L)
-    require(solve(true) == 1026594680L)
+class Day08 : Day {
+    override fun part1(input: String): Any? = solve(input, false)
+    override fun part2(input: String): Any? = solve(input, true)
 }
 
-private fun solve(p2: Boolean): Long {
-    val boxes = boxes()
+private fun solve(text: String, p2: Boolean): Long {
+    val boxes = boxes(text)
     var distances = mutableMapOf<Double, Pair<Box, Box>>()
 
     for (box in boxes) {
@@ -64,8 +68,8 @@ private fun solve(p2: Boolean): Long {
     }
 }
 
-private fun boxes(): List<Box> =
-    Reader.input("d08").map {
+private fun boxes(text: String): List<Box> =
+    text.rows().map {
         val v = it.split(",")
         Box(v[0].toDouble(), v[1].toDouble(), v[2].toDouble())
     }

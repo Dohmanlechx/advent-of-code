@@ -1,0 +1,20 @@
+# Puzzle inputs: AoC asks they not be published; fetched per machine
+inputs/
+.aoc-session
+
+# Build output
+build/
+.gradle/
+.kotlin/
+.dart_tool/
+.packages
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Local planning / agent scratch
+ai-plans/
+.superpowers/

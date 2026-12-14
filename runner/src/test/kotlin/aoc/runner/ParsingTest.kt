@@ -69,8 +69,8 @@ class ResultLineTest {
 
     @Test
     fun `decodes escapes in answers`() {
-        val r = ResultLine.parse("""AOC-RESULT {"part":2,"status":"ok","answer":"#.\n.#\\\té","nanos":5}""")
-        assertEquals(PartResult.Ok(2, "#.\n.#\\\té", 5), r)
+        val r = ResultLine.parse("""AOC-RESULT {"part":2,"status":"ok","answer":"#.\n.#\\\t\u00e9","nanos":5}""")
+        assertEquals(PartResult.Ok(2, "#.\n.#\\\t\u00e9", 5), r)
     }
 
     @Test

@@ -23,7 +23,14 @@ sealed class Status(val label: String, val failsRun: Boolean, val summaryName: S
 
 data class PartRow(val year: Int, val day: Int, val part: Int, val answer: String?, val status: Status, val solveNanos: Long?)
 
-data class DayReport(val year: Int, val day: Int, val parts: List<PartRow>, val wallNanos: Long?, val notes: List<String>)
+data class DayReport(
+    val year: Int,
+    val day: Int,
+    val parts: List<PartRow>,
+    val wallNanos: Long?,
+    val notes: List<String>,
+    val output: SolutionOutput = SolutionOutput(emptyList(), 0),
+)
 
 /** Prints rows as days finish, then totals and a summary line. */
 class Table(private val terminal: Terminal) {
@@ -45,6 +52,9 @@ class Table(private val terminal: Terminal) {
                 p.answer.lines().forEach { terminal.println("            $it") }
             }
         }
+        // Printed verbatim (no markup parsing), after a gray gutter that marks it as the solution's own output.
+        report.output.lines.forEach { terminal.println(gray("            | ") + it) }
+        if (report.output.omitted > 0) terminal.println(gray("            | ... ${report.output.omitted} more lines"))
         report.notes.forEach { terminal.println(gray("            ! $it")) }
     }
 

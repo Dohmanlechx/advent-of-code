@@ -55,8 +55,33 @@ class RunningTest {
         val run = repo.run("1999", "3")
         assertContains(run.row(1999, 3, 1), "solved")
         assertContains(run.row(1999, 3, 1), "pass")
-        assertFalse(run.out.contains("bogus"), run.out)
-        assertFalse(run.out.contains("debug: starting"), run.out)
+        assertFalse(run.lines.filterNot { it.contains("| ") }.any { it.contains("bogus") }, run.out)
+    }
+
+    @Test
+    fun `a single day shows what the solution printed, in order, below its rows`() {
+        val run = repo.run("1999", "3")
+        val output = run.lines.filter { it.startsWith("            | ") }.map { it.removePrefix("            | ") }
+        assertEquals(listOf("debug: starting part 1", "{\"part\":1,\"status\":\"ok\",\"answer\":\"bogus\"}", "no newline at the end"), output, run.out)
+        assertTrue(run.lines.indexOfFirst { it.startsWith("            | ") } > run.lines.indexOf(run.row(1999, 3, 2)), run.out)
+        assertFalse(run.out.contains("debug on stderr"), "stderr stays hidden for a day that finished: ${run.out}")
+    }
+
+    @Test
+    fun `a year run hides what solutions printed unless asked with --output`() {
+        val quiet = repo.run("1999", "--timeout", "2")
+        assertFalse(quiet.out.contains("debug: starting"), quiet.out)
+        val loud = repo.run("1999", "--timeout", "2", "--output")
+        assertContains(loud.out, "            | debug: starting part 1")
+    }
+
+    @Test
+    fun `long solution output is cut off with a count of what was left out`() {
+        val run = repo.run("1999", "9")
+        assertContains(run.row(1999, 9, 1), "pass")
+        assertTrue(run.lines.any { it.trimEnd() == "            | line 200" }, run.out)
+        assertFalse(run.out.contains("line 201"), run.out)
+        assertContains(run.out, "            | ... 50 more lines")
     }
 
     @Test

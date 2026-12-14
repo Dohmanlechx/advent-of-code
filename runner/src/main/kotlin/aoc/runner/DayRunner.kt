@@ -13,7 +13,37 @@ data class ProcessOutcome(
     val exitCode: Int?,
     val stderrTail: List<String>,
     val limitSeconds: Long,
+    val output: SolutionOutput = SolutionOutput(emptyList(), 0),
 )
+
+/** What a solution printed on stdout besides the protocol, up to a cap; [omitted] counts the lines beyond it. */
+data class SolutionOutput(val lines: List<String>, val omitted: Int)
+
+/**
+ * Collects a harness's stdout lines that are not protocol lines. Both harnesses write a newline before every
+ * protocol line (so it starts on a fresh line), so one blank line right before a protocol line is theirs and dropped.
+ */
+class OutputCollector(private val max: Int) {
+    private val kept = mutableListOf<String>()
+    private var omitted = 0
+    private var pendingBlank = false
+
+    @Synchronized fun protocolLine() {
+        pendingBlank = false
+    }
+
+    @Synchronized fun line(s: String) {
+        if (pendingBlank) add("")
+        pendingBlank = s.isBlank()
+        if (!pendingBlank) add(s)
+    }
+
+    @Synchronized fun result() = SolutionOutput(kept.toList(), omitted)
+
+    private fun add(s: String) {
+        if (kept.size < max) kept += s else omitted++
+    }
+}
 
 sealed interface Launch {
     data class Command(val command: List<String>, val workDir: Path) : Launch
@@ -45,10 +75,12 @@ class DayRunner(private val env: Map<String, String> = System.getenv()) {
         val results = java.util.concurrent.ConcurrentHashMap<Int, PartResult>()
         val limitSeconds = java.util.concurrent.atomic.AtomicLong(effectiveTimeout(explicitTimeout, null, DEFAULT_TIMEOUT))
         val stderr = java.util.concurrent.ConcurrentLinkedDeque<String>()
+        val output = OutputCollector(OUTPUT_LINES)
         val outReader = Thread {
             process.inputStream.bufferedReader().forEachLine { line ->
-                ResultLine.parse(line)?.let { results[it.part] = it }
-                ResultLine.parseLimit(line)?.let { s -> limitSeconds.set(effectiveTimeout(explicitTimeout, s, DEFAULT_TIMEOUT)) }
+                val result = ResultLine.parse(line)?.also { results[it.part] = it }
+                val limit = ResultLine.parseLimit(line)?.also { s -> limitSeconds.set(effectiveTimeout(explicitTimeout, s, DEFAULT_TIMEOUT)) }
+                if (result != null || limit != null) output.protocolLine() else output.line(line)
             }
         }.apply { isDaemon = true; start() }
         val errReader = Thread {
@@ -72,7 +104,7 @@ class DayRunner(private val env: Map<String, String> = System.getenv()) {
         }
         outReader.join(2000)
         errReader.join(2000)
-        return ProcessOutcome(results.toMap(), wall, !finished, if (finished) process.exitValue() else null, stderr.toList(), limitSeconds.get())
+        return ProcessOutcome(results.toMap(), wall, !finished, if (finished) process.exitValue() else null, stderr.toList(), limitSeconds.get(), output.result())
     }
 
     /** The harness starts in the year folder, so relative entries (the launchers pass a relative lib wildcard) are made absolute. */
@@ -95,6 +127,7 @@ class DayRunner(private val env: Map<String, String> = System.getenv()) {
         const val HARNESS_MAIN = "aoc.harness.HarnessKt"
         const val DEFAULT_TIMEOUT = 60L
         private const val STDERR_TAIL = 8
+        const val OUTPUT_LINES = 200
         private val POLL_NANOS = TimeUnit.MILLISECONDS.toNanos(200)
     }
 }

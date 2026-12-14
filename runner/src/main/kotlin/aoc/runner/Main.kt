@@ -15,7 +15,11 @@ data class Options(
     val timeoutSeconds: Long? = null,
     val accept: Boolean = false,
     val example: Int? = null,
-)
+    val output: Boolean = false,
+) {
+    /** A solution's own output is always shown for one day; for more days only on request, to keep the table readable. */
+    val showOutput: Boolean get() = output || day != null
+}
 
 sealed interface Command {
     data object Interactive : Command
@@ -31,7 +35,8 @@ const val USAGE = """usage:
 options:
   --timeout <seconds>         stop a day after this long (default 60, or the day's own limit)
   --accept                    save "new" answers as expected (year or day runs only)
-  --example [<n>]             run a day on examples/<year>/<dd>[-n].txt"""
+  --example [<n>]             run a day on examples/<year>/<dd>[-n].txt
+  --output                    show what solutions print (always shown for one day)"""
 
 fun parseArgs(args: List<String>): Command {
     if (args.isEmpty()) return Command.Interactive
@@ -46,6 +51,7 @@ fun parseArgs(args: List<String>): Command {
         when (val a = args[i]) {
             "--all" -> o = o.copy(all = true)
             "--accept" -> o = o.copy(accept = true)
+            "--output" -> o = o.copy(output = true)
             "--timeout" -> {
                 val v = args.getOrNull(++i)?.toLongOrNull()?.takeIf { it > 0 } ?: throw UsageError("--timeout needs a number of seconds")
                 o = o.copy(timeoutSeconds = v)
@@ -173,7 +179,8 @@ class App(val repo: Repo, private val terminal: Terminal) {
             notes += "process exited with code ${outcome.exitCode} before reporting every part"
             notes += outcome.stderrTail
         }
-        return DayReport(year.number, day, parts, outcome.wallNanos, notes)
+        val output = if (o.showOutput) outcome.output else SolutionOutput(emptyList(), 0)
+        return DayReport(year.number, day, parts, outcome.wallNanos, notes, output)
     }
 
     /** Adds every `new` answer in [reports] to its year's answers file; existing lines are never changed. */

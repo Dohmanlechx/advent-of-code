@@ -111,6 +111,30 @@ class TimeLimitTest {
     }
 }
 
+class OutputCollectorTest {
+    /** Feeds stdout lines as the harness would; "R" stands for a protocol line. */
+    private fun collect(vararg lines: String, max: Int = 100) = OutputCollector(max).apply {
+        lines.forEach { if (it == "R") protocolLine() else line(it) }
+    }.result()
+
+    @Test
+    fun `drops the blank line a harness writes before each protocol line`() {
+        assertEquals(listOf("a", "b"), collect("", "R", "a", "", "R", "b", "", "R").lines)
+    }
+
+    @Test
+    fun `keeps blank lines the solution printed itself`() {
+        assertEquals(listOf("a", "", "b", ""), collect("a", "", "b", "", "", "R").lines)
+    }
+
+    @Test
+    fun `counts lines beyond the cap instead of keeping them`() {
+        val out = collect("1", "2", "", "3", max = 2)
+        assertEquals(listOf("1", "2"), out.lines)
+        assertEquals(2, out.omitted)
+    }
+}
+
 class DurationFormatTest {
     @Test
     fun `picks a readable unit`() {

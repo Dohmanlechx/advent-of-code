@@ -33,7 +33,8 @@ Year  Day  Part  Answer                Status       Solve       Wall
 Inputs are downloaded once to `inputs/<year>/<dd>.txt` (gitignored: AoC asks that inputs are not published)
 and never fetched again. Puzzles that are not released yet are never requested.
 
-Run `./aoc` on macOS/Linux, `aoc.bat` on Windows. The first run builds the runner; later runs only rebuild
+Run `./aoc` on macOS/Linux, `aoc.bat` on Windows (`.\aoc.bat` in PowerShell, which does not run programs
+from the current folder by name). The first run builds the runner; later runs only rebuild
 what changed.
 
 ## Commands
@@ -46,6 +47,7 @@ aoc --all                    run every year
 aoc 2025 1 --example [N]     run on examples/2025/01.txt (or 01-N.txt), compares nothing
 aoc 2025 1 --accept          save "new" answers as expected (year or day runs only)
 aoc 2025 --timeout 120       stop a day after 120 s instead of 60
+aoc 2025 --output            show what solutions print (always shown when running one day)
 aoc new 2026 1               scaffold a day (and the year, if new)
 ```
 
@@ -81,8 +83,9 @@ class Day01 : Day {
 }
 ```
 
-`aoc.rows()` and `aoc.ints()` in `kotlin-common` help with parsing. `println` freely; the runner only reads
-its own result lines. A known-slow day can ask for more than the 60 s default with
+`aoc.rows()` and `aoc.ints()` in `kotlin-common` help with parsing. `println` freely: when you run one day
+(or pass `--output`), what a solution prints on stdout is shown under its rows once the day finishes, up to
+200 lines. stderr is only shown when a day crashes. A known-slow day can ask for more than the 60 s default with
 `override val timeoutSeconds = 600L` (an explicit `--timeout` still wins).
 
 ## Layout

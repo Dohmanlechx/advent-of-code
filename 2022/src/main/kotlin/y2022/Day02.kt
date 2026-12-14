@@ -1,15 +1,20 @@
-package puzzles
+package y2022
 
-import reader.Reader
+import aoc.Day
+import aoc.rows
 
-private fun main() {
-    p1()
-    p2()
+class Day02 : Day {
+    override fun part1(input: String): Any = load(input).let { p1() }
+    override fun part2(input: String): Any = load(input).let { p2() }
 }
 
-private val rounds = Reader.input(2)
+private lateinit var rounds: List<String>
 
-private fun p1() {
+private fun load(text: String) {
+    rounds = text.rows(collapse = false)
+}
+
+private fun p1(): Any {
     val res = rounds
         .fold(0) { acc, round ->
             val myShape = shapeOf(round.substringAfter(' '))
@@ -17,10 +22,10 @@ private fun p1() {
             acc + myShape.points + myShape.versus(elfShape).points
         }
 
-    require(res == 14827)
+    return res
 }
 
-private fun p2() {
+private fun p2(): Any {
     val res = rounds
         .fold(0) { acc, round ->
             val desiredResult = resultOf(round.substringAfter(' '))
@@ -29,7 +34,7 @@ private fun p2() {
             acc + myShape.points + desiredResult.points
         }
 
-    require(res == 13889)
+    return res
 }
 
 private fun shapeOf(c: String): Shape {

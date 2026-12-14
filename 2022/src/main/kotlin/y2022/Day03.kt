@@ -1,18 +1,23 @@
-package puzzles
+package y2022
 
-import reader.Reader
+import aoc.Day
+import aoc.rows
 
-private fun main() {
-    p1()
-    p2()
+class Day03 : Day {
+    override fun part1(input: String): Any = load(input).let { p1() }
+    override fun part2(input: String): Any = load(input).let { p2() }
 }
 
-private val rucksacks = Reader.input(3)
+private lateinit var rucksacks: List<String>
+
+private fun load(text: String) {
+    rucksacks = text.rows(collapse = false)
+}
 
 private val priorities =
     ('a'..'z').associateWith { it.code - 96 } + ('A'..'Z').associateWith { it.code - 38 }
 
-private fun p1() {
+private fun p1(): Any {
     val res =
         rucksacks.fold(0) { acc, rucksack ->
             val compartments = rucksack.chunked(rucksack.length / 2)
@@ -20,10 +25,10 @@ private fun p1() {
             acc + (priorities[commonItem] ?: 0)
         }
 
-    require(res == 8298)
+    return res
 }
 
-private fun p2() {
+private fun p2(): Any {
     var res = 0
 
     for (group in rucksacks.chunked(3)) {
@@ -35,7 +40,7 @@ private fun p2() {
         }
     }
 
-    require(res == 2708)
+    return res
 }
 
 

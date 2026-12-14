@@ -1,28 +1,33 @@
-package puzzles
+package y2022
 
-import reader.Reader
+import aoc.Day
+import aoc.rows
 
-private fun main() {
-    p1()
-    p2()
+class Day04 : Day {
+    override fun part1(input: String): Any = load(input).let { p1() }
+    override fun part2(input: String): Any = load(input).let { p2() }
 }
 
-private val pairs = Reader.input(4).toPairList()
+private lateinit var pairs: List<Pair<IntRange, IntRange>>
 
-private fun p1() {
+private fun load(text: String) {
+    pairs = text.rows(collapse = false).toPairList()
+}
+
+private fun p1(): Any {
     val res = pairs.count { pair ->
         pair.first.all { it in pair.second } || pair.second.all { it in pair.first }
     }
 
-    require(res == 651)
+    return res
 }
 
-private fun p2() {
+private fun p2(): Any {
     val res = pairs.count { pair ->
         pair.first.any { it in pair.second } || pair.second.any { it in pair.first }
     }
 
-    require(res == 956)
+    return res
 }
 
 private fun List<String>.toPairList(): List<Pair<IntRange, IntRange>> =

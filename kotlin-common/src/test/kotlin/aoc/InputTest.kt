@@ -15,6 +15,11 @@ class InputTest {
     }
 
     @Test
+    fun `rows can trim without collapsing inner spaces`() {
+        assertEquals(listOf("1  2", "3"), " 1  2 \n3".rows(collapse = false))
+    }
+
+    @Test
     fun `rows keeps the text as is without trimming`() {
         assertEquals(listOf(" 1  2", "3 "), " 1  2\n3 ".rows(trim = false))
     }

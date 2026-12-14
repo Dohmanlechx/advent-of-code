@@ -1,24 +1,25 @@
-package puzzles
+package y2022
 
-import reader.Reader
+import aoc.Day
+import aoc.rows
 
-private fun main() {
-    p1()
-    p2()
+class Day01 : Day {
+    override fun part1(input: String): Any = p1(input)
+    override fun part2(input: String): Any = p2(input)
 }
 
-private fun p1() {
-    val res = scoreboard().first()
-    require(res == 75501)
+private fun p1(text: String): Any {
+    val res = scoreboard(text).first()
+    return res
 }
 
-private fun p2() {
-    val res = scoreboard().take(3).sum()
-    require(res == 215594)
+private fun p2(text: String): Any {
+    val res = scoreboard(text).take(3).sum()
+    return res
 }
 
-private fun scoreboard(): List<Int> =
-    Reader.input(1)
+private fun scoreboard(text: String): List<Int> =
+    text.rows(collapse = false)
         .joinToString(" ")
         .split("  ")
         .map { it.split(" ").map(String::toInt).sum() }

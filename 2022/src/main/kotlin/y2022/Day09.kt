@@ -1,22 +1,22 @@
-package puzzles
+package y2022
 
-import reader.Reader
+import aoc.Day
+import aoc.rows
 import kotlin.math.abs
 
-private fun main() {
-    p1()
-    p2()
+class Day09 : Day {
+    override fun part1(input: String): Any = load(input).let { p1() }
 }
 
-private val input = Reader.input(9)
+private lateinit var input: List<String>
 
-private fun p1() {
+private fun load(text: String) {
+    input = text.rows(collapse = false)
+}
+
+private fun p1(): Any {
     val res = solve(knotCount = 2)
-    require(res == 6098)
-}
-
-private fun p2() {
-    // I give up.
+    return res
 }
 
 private fun solve(knotCount: Int): Int {

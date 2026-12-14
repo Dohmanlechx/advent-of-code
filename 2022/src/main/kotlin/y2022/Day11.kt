@@ -1,15 +1,19 @@
-package puzzles
+package y2022
 
-import reader.Reader
+import aoc.Day
+import aoc.rows
 
-private fun main() {
-    p1()
-    p2()
+class Day11 : Day {
+    override fun part1(input: String): Any = load(input).let { p1() }
 }
 
-private val input = Reader.input(11, split = "\r\n")
+private lateinit var input: List<String>
 
-private fun p1() {
+private fun load(text: String) {
+    input = text.rows("\n", collapse = false)
+}
+
+private fun p1(): Any {
     val monkeys =
         input
             .filterNot(String::isEmpty)
@@ -45,11 +49,7 @@ private fun p1() {
             .takeLast(2)
             .let { it[0].inspected * it[1].inspected }
 
-    require(res == 113220)
-}
-
-private fun p2() {
-    // I give up.
+    return res
 }
 
 data class Monkey(

@@ -1,22 +1,27 @@
-package puzzles
+package y2022
 
-import reader.Reader
+import aoc.Day
+import aoc.rows
 
-private fun main() {
-    p1()
-    p2()
+class Day07 : Day {
+    override fun part1(input: String): Any = load(input).let { p1() }
+    override fun part2(input: String): Any? = load(input).let { p2() }
 }
 
-private val computer = Computer().also { it.execute(terminalOutput = Reader.input(7)) }
+private lateinit var computer: Computer
 
-private fun p1() {
+private fun load(text: String) {
+    computer = Computer().also { it.execute(terminalOutput = text.rows(collapse = false)) }
+}
+
+private fun p1(): Any {
     val res = computer.sumOfDirectoriesUnderMaxSize()
-    require(res == 1206825)
+    return res
 }
 
-private fun p2() {
+private fun p2(): Any? {
     val res = computer.findSmallestDirectoryToDeleteForTheUpgrade()?.size()
-    require(res == 9608311)
+    return res
 }
 
 class Computer {

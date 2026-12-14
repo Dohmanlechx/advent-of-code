@@ -1,16 +1,17 @@
-package puzzles
+package y2022
 
-import reader.Reader
+import aoc.Day
+import aoc.NotImplemented
 
 typealias Position = Pair<Int, Int>
 typealias Hill = Array<Array<Char>>
 
-private fun main() {
-    p1()
-    p2()
+/** Unfinished: neither part was solved. The work in progress below only ever ran on the example. */
+class Day12 : Day {
+    override fun part1(input: String): Any = NotImplemented
 }
 
-private val input = Reader.example(12)
+private lateinit var input: List<String>
 
 private val ALREADY_TESTED = '.'
 
@@ -51,9 +52,6 @@ private fun p1() {
 
 }
 
-private fun p2() {
-
-}
 
 private fun next(hill: Hill, climber: Position): Position {
     val res = listOf(

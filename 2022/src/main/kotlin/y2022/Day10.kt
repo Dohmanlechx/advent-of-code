@@ -1,14 +1,20 @@
-package puzzles
+package y2022
 
-import reader.Reader
+import aoc.Day
+import aoc.rows
 
-private fun main() {
-    p1p2()
+class Day10 : Day {
+    override fun part1(input: String): Any = load(input).let { p1p2().first }
+    override fun part2(input: String): Any = load(input).let { p1p2().second }
 }
 
-private val input = Reader.input(10)
+private lateinit var input: List<String>
 
-private fun p1p2() {
+private fun load(text: String) {
+    input = text.rows(collapse = false)
+}
+
+private fun p1p2(): Pair<Int, String> {
     var signalStrengths = 0
     var pixels = ""
 
@@ -41,11 +47,8 @@ private fun p1p2() {
         }
     }
 
-    // Part 1
-    require(signalStrengths == 13720)
-
-    // Part 2
-    //pixels.chunked(40).forEach(::println)
+    // Part 1, and part 2: the letters drawn by the pixels
+    return signalStrengths to pixels.chunked(40).joinToString("\n")
 
     // #### ###  #  # ###  #  # ####  ##  #  #
     // #    #  # #  # #  # #  #    # #  # #  #

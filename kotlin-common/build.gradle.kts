@@ -1,0 +1,10 @@
+// Day contract, harness entry point and shared parsing helpers. Plugin and toolchain come from the root build.
+
+dependencies {
+    testImplementation(kotlin("test"))
+    testImplementation(platform("org.junit:junit-bom:5.13.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test { useJUnitPlatform() }

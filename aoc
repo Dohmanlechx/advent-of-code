@@ -1,0 +1,7 @@
+#!/bin/sh
+# Builds the runner if needed, then starts it on the build's own JDK (never JAVA_HOME / PATH java).
+set -e
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+"$ROOT/gradlew" -q -p "$ROOT" :runner:installDist >&2
+JAVA="$(cat "$ROOT/build/aoc-java")"
+exec "$JAVA" --enable-native-access=ALL-UNNAMED -cp "$ROOT/runner/build/install/runner/lib/*" -Daoc.root="$ROOT" aoc.runner.MainKt "$@"

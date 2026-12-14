@@ -1,5 +1,5 @@
 # Puzzle inputs: AoC asks they not be published; fetched per machine
-inputs/
+/inputs/
 .aoc-session
 
 # Build output

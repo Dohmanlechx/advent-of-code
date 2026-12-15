@@ -78,8 +78,8 @@ import aoc.Day
 import aoc.NotImplemented
 
 class Day01 : Day {
-    override fun part1(input: String): Any? = NotImplemented
-    override fun part2(input: String): Any? = NotImplemented
+    override fun part1(input: String): Any = NotImplemented
+    override fun part2(input: String): Any = NotImplemented
 }
 ```
 

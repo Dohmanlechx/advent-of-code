@@ -133,6 +133,8 @@ class ScaffoldTest {
         val stub = repo.file("1999/src/main/kotlin/y1999/Day10.kt").readText()
         assertContains(stub, "package y1999")
         assertContains(stub, "class Day10 : Day")
+        assertContains(stub, "override fun part1(input: String): Any = NotImplemented")
+        assertFalse(stub.contains("Any?"), stub)
         assertContains(stub, "fun main() {\n    Day10().runHere()\n}")
         assertEquals(2, Regex("NotImplemented").findAll(stub).count() - 1, stub) // import + two parts
         assertEquals("", repo.file("examples/1999/10.txt").readText())

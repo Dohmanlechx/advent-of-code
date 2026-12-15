@@ -43,4 +43,6 @@ private class Day03TobogganTrajectory(private val text: String) {
     }
 }
 
-fun main() = Day03().runHere()
+fun main() {
+    Day03().runHere()
+}

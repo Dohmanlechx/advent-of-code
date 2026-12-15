@@ -21,7 +21,11 @@ class RunHereTest {
         val out = ByteArrayOutputStream()
         val old = System.out
         System.setOut(PrintStream(out, true))
-        try { block() } finally { System.setOut(old) }
+        try {
+            block()
+        } finally {
+            System.setOut(old)
+        }
         return out.toString()
     }
 

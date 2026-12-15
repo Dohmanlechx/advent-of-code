@@ -55,4 +55,6 @@ private fun String.parsePrize() = Vector2(
     substringAfter("Y=").toInt()
 )
 
-fun main() = Day13().runHere()
+fun main() {
+    Day13().runHere()
+}

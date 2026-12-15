@@ -39,4 +39,6 @@ fun Long.hasEvenNumberOfDigits(): Boolean {
     return toString().split("").filterNot(String::isBlank).size % 2 == 0
 }
 
-fun main() = Day11().runHere()
+fun main() {
+    Day11().runHere()
+}

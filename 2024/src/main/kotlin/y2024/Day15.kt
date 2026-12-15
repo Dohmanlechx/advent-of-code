@@ -138,4 +138,6 @@ private data class Pusher(var p: Vector2 = Vector2(0, 0)) {
     }
 }
 
-fun main() = Day15().runHere()
+fun main() {
+    Day15().runHere()
+}

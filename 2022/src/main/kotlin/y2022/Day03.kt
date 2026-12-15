@@ -44,4 +44,6 @@ private fun p2(): Any {
     return res
 }
 
-fun main() = Day03().runHere()
+fun main() {
+    Day03().runHere()
+}

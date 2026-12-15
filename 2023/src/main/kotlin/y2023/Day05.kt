@@ -9,4 +9,6 @@ class Day05 : Day {
     override fun part1(input: String): Any = NotImplemented
 }
 
-fun main() = Day05().runHere()
+fun main() {
+    Day05().runHere()
+}

@@ -49,4 +49,6 @@ private fun List<String>.placeNode(x: Int, y: Int): List<String> =
         else row.toCharArray().apply { this[x] = '#' }.concatToString()
     }
 
-fun main() = Day08().runHere()
+fun main() {
+    Day08().runHere()
+}

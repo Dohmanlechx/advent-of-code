@@ -50,4 +50,6 @@ private fun d23b(): String {
     return password
 }
 
-fun main() = Day23().runHere()
+fun main() {
+    Day23().runHere()
+}

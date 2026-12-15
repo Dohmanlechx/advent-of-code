@@ -28,4 +28,6 @@ private fun solve(input: String, part: Part): Any {
         .fold(1) { acc, i -> acc * i.key }
 }
 
-fun main() = Day01().runHere()
+fun main() {
+    Day01().runHere()
+}

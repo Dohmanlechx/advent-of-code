@@ -71,4 +71,6 @@ enum class Dir(val x: Int, val y: Int) {
     NE(1, -1),
 }
 
-fun main() = Day04().runHere()
+fun main() {
+    Day04().runHere()
+}

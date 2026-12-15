@@ -65,4 +65,6 @@ private fun generateCardsFromInput(text: String): List<Card> {
     }
 }
 
-fun main() = Day04().runHere()
+fun main() {
+    Day04().runHere()
+}

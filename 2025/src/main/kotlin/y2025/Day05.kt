@@ -35,4 +35,6 @@ private fun solveP2(text: String): Long {
 private fun String.toPairs() =
     split("\n").map { Pair(it.substringBefore("-").toLong(), it.substringAfter("-").toLong()) }
 
-fun main() = Day05().runHere()
+fun main() {
+    Day05().runHere()
+}

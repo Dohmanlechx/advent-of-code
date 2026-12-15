@@ -83,4 +83,6 @@ private fun Stack.cratesTo(other: Stack, count: Int) {
 private fun Collection<Stack>.tops(): String =
     map(Stack::last).joinToString("")
 
-fun main() = Day05().runHere()
+fun main() {
+    Day05().runHere()
+}

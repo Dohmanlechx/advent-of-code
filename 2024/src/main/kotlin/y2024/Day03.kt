@@ -39,4 +39,6 @@ private fun String.mul(): Int =
             a * b
         }
 
-fun main() = Day03().runHere()
+fun main() {
+    Day03().runHere()
+}

@@ -12,12 +12,10 @@ data class Run(val exitCode: Int, val out: String, val err: String) {
     val lines: List<String> get() = out.lines()
 
     /** The table row for one part, e.g. row(1999, 1, 1). */
-    fun row(year: Int, day: Int, part: Int): String =
-        lines.firstOrNull { Regex("^\\s*$year\\s+${"%02d".format(day)}\\s+$part\\s").containsMatchIn(it) }
-            ?: error("no row for $year day $day part $part in:\n$out\n--- stderr ---\n$err")
+    fun row(year: Int, day: Int, part: Int): String = lines.firstOrNull { Regex("^\\s*$year\\s+${"%02d".format(day)}\\s+$part\\s").containsMatchIn(it) }
+        ?: error("no row for $year day $day part $part in:\n$out\n--- stderr ---\n$err")
 
-    fun hasRow(year: Int, day: Int, part: Int): Boolean =
-        lines.any { Regex("^\\s*$year\\s+${"%02d".format(day)}\\s+$part\\s").containsMatchIn(it) }
+    fun hasRow(year: Int, day: Int, part: Int): Boolean = lines.any { Regex("^\\s*$year\\s+${"%02d".format(day)}\\s+$part\\s").containsMatchIn(it) }
 }
 
 /**
@@ -56,7 +54,8 @@ class FixtureRepo {
             p.destroyForcibly()
             error("runner did not finish within $timeoutSeconds s")
         }
-        tOut.join(); tErr.join()
+        tOut.join()
+        tErr.join()
         return Run(p.exitValue(), stripAnsi(out.toString()), stripAnsi(err.toString()))
     }
 }
@@ -69,7 +68,8 @@ fun stripAnsi(s: String) = ANSI.replace(s, "")
 fun runnerCommand(root: Path): List<String> = listOf(
     ProcessHandle.current().info().command().get(),
     "--enable-native-access=ALL-UNNAMED",
-    "-cp", System.getProperty("java.class.path"),
+    "-cp",
+    System.getProperty("java.class.path"),
     "-Daoc.root=$root",
     "aoc.runner.MainKt",
 )

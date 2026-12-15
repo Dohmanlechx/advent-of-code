@@ -26,4 +26,6 @@ private fun scoreboard(text: String): List<Int> =
         .map { it.split(" ").map(String::toInt).sum() }
         .sortedDescending()
 
-fun main() = Day01().runHere()
+fun main() {
+    Day01().runHere()
+}

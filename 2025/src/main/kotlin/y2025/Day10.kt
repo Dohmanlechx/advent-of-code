@@ -80,4 +80,6 @@ private infix fun List<Button>.satisfies(machine: List<Boolean>): Boolean {
     return lights.none { it }
 }
 
-fun main() = Day10().runHere()
+fun main() {
+    Day10().runHere()
+}

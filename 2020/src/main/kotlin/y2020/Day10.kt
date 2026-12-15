@@ -28,4 +28,6 @@ private class Day10AdapterArray(private val text: String) {
     }
 }
 
-fun main() = Day10().runHere()
+fun main() {
+    Day10().runHere()
+}

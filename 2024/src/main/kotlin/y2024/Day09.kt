@@ -62,4 +62,6 @@ private fun List<Long?>.fragmentFast(): List<Long?> {
     return ids
 }
 
-fun main() = Day09().runHere()
+fun main() {
+    Day09().runHere()
+}

@@ -43,4 +43,6 @@ private class Day01ReportRepair(private val text: String) {
     }
 }
 
-fun main() = Day01().runHere()
+fun main() {
+    Day01().runHere()
+}

@@ -29,4 +29,6 @@ private class Day15RambunctiousRecitation(private val text: String) {
     }
 }
 
-fun main() = Day15().runHere()
+fun main() {
+    Day15().runHere()
+}

@@ -90,4 +90,6 @@ private class Day16TicketTranslation(private val text: String) {
         substringBefore("-").filter(Char::isDigit).toInt()..substringAfter("-").filter(Char::isDigit).toInt()
 }
 
-fun main() = Day16().runHere()
+fun main() {
+    Day16().runHere()
+}

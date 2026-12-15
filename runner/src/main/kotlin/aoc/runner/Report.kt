@@ -44,8 +44,13 @@ class Table(private val terminal: Terminal) {
         for (p in report.parts) {
             val wall = if (p.part == 1) report.wallNanos?.let(::formatDuration) ?: "" else ""
             val line = row(
-                "${p.year}", dd(p.day), "${p.part}", oneLine(p.answer ?: ""), p.status.label,
-                p.solveNanos?.let(::formatDuration) ?: "", wall,
+                "${p.year}",
+                dd(p.day),
+                "${p.part}",
+                oneLine(p.answer ?: ""),
+                p.status.label,
+                p.solveNanos?.let(::formatDuration) ?: "",
+                wall,
             )
             terminal.println(styleFor(p.status)(line))
             if (p.answer != null && p.answer.contains('\n')) {

@@ -82,4 +82,6 @@ private fun Hill.startPosition(): Position {
 private infix fun Char.isOneLowerThan(other: Char): Boolean =
   this == other ||  (this + 1) == other
 
-fun main() = Day12().runHere()
+fun main() {
+    Day12().runHere()
+}

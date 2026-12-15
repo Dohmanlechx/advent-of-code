@@ -66,4 +66,6 @@ private class Day05BinaryBoarding(private val text: String) {
     }
 }
 
-fun main() = Day05().runHere()
+fun main() {
+    Day05().runHere()
+}

@@ -54,4 +54,6 @@ private fun isSplit(
     }
 }
 
-fun main() = Day07().runHere()
+fun main() {
+    Day07().runHere()
+}

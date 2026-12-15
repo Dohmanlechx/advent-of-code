@@ -41,4 +41,6 @@ private class Day22CrabCombat(private val text: String) {
     }
 }
 
-fun main() = Day22().runHere()
+fun main() {
+    Day22().runHere()
+}

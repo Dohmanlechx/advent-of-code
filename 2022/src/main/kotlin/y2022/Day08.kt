@@ -119,4 +119,6 @@ data class Forest(val input: List<String>) {
     }
 }
 
-fun main() = Day08().runHere()
+fun main() {
+    Day08().runHere()
+}

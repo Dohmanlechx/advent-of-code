@@ -52,4 +52,6 @@ private fun p2(d: String, s: Long): Long {
     return sum
 }
 
-fun main() = Day19().runHere()
+fun main() {
+    Day19().runHere()
+}

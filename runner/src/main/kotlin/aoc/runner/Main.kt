@@ -138,14 +138,15 @@ class App(val repo: Repo, private val terminal: Terminal) {
     }
 
     private fun runDay(year: Year, day: Int, expected: Map<PartKey, String>, o: Options): DayReport {
-        fun skipped(reason: String, notes: List<String> = emptyList()) =
-            DayReport(year.number, day, (1..2).map { PartRow(year.number, day, it, null, Status.Skipped(reason), null) }, null, notes)
+        fun skipped(reason: String, notes: List<String> = emptyList()) = DayReport(year.number, day, (1..2).map { PartRow(year.number, day, it, null, Status.Skipped(reason), null) }, null, notes)
 
         val input = if (o.example != null) {
             repo.example(year.number, day, o.example)
-        } else when (val outcome = inputs.ensure(year.number, day)) {
-            is InputOutcome.Ready -> outcome.path
-            is InputOutcome.Unavailable -> return skipped(outcome.reason, listOfNotNull(outcome.hint))
+        } else {
+            when (val outcome = inputs.ensure(year.number, day)) {
+                is InputOutcome.Ready -> outcome.path
+                is InputOutcome.Unavailable -> return skipped(outcome.reason, listOfNotNull(outcome.hint))
+            }
         }
         val launch = when (val l = runner.launch(year, day, input)) {
             is Launch.Command -> l
@@ -174,8 +175,9 @@ class App(val repo: Repo, private val terminal: Terminal) {
                 null -> PartRow(year.number, day, part, null, if (outcome.timedOut) Status.Timeout else Status.Error("crashed"), null)
             }
         }
-        if (outcome.timedOut) notes += "stopped after ${outcome.limitSeconds}s (change with --timeout)"
-        else if (outcome.results.size < 2) {
+        if (outcome.timedOut) {
+            notes += "stopped after ${outcome.limitSeconds}s (change with --timeout)"
+        } else if (outcome.results.size < 2) {
             notes += "process exited with code ${outcome.exitCode} before reporting every part"
             notes += outcome.stderrTail
         }

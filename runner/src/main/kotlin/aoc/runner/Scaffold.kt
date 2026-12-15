@@ -57,6 +57,9 @@ class Scaffold(private val repo: Repo, private val inputs: Inputs, private val t
         |    override fun part2(input: String): Any? = NotImplemented
         |}
         |
-        |fun main() = Day${dd(day)}().runHere()
-        |""".trimMargin()
+        |fun main() {
+        |    Day${dd(day)}().runHere()
+        |}
+        |
+    """.trimMargin()
 }

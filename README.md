@@ -83,7 +83,7 @@ class Day01 : Day {
 }
 ```
 
-Every day file ends with `fun main() = Day01().runHere()`: press the IDE's run/debug arrow next to it
+Every day file ends with `fun main() { Day01().runHere() }`: press the IDE's run/debug arrow next to it
 to run that day in-process on its input (breakpoints work; `runHere(example = 1)` uses the example). Open the
 repo in IntelliJ as a Gradle project for that.
 

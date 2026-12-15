@@ -66,4 +66,6 @@ fun List<String>.countOfColor(color: RGB): Int {
     return find { it.contains(name) }?.substringBefore(" $name")?.trim()?.toInt() ?: 0
 }
 
-fun main() = Day02().runHere()
+fun main() {
+    Day02().runHere()
+}

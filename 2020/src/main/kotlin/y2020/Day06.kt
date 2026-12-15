@@ -29,4 +29,6 @@ private class Day06CustomCustoms(private val text: String) {
 
 }
 
-fun main() = Day06().runHere()
+fun main() {
+    Day06().runHere()
+}

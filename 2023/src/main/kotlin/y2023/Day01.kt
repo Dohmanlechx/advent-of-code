@@ -65,4 +65,6 @@ private fun d1b(text: String): Any {
 
 fun String.convertFirstLastToNumber() = "${first()}${last()}".toInt()
 
-fun main() = Day01().runHere()
+fun main() {
+    Day01().runHere()
+}

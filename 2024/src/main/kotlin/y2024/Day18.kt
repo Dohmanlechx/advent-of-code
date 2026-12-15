@@ -116,4 +116,6 @@ data class Node(val v2: Vector2, val obstacle: Boolean) {
     val fCost = gCost + hCost
 }
 
-fun main() = Day18().runHere()
+fun main() {
+    Day18().runHere()
+}

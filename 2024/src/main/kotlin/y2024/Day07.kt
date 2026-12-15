@@ -51,4 +51,6 @@ private fun isCalibrationValid(result: Long, numbers: List<Long>): Boolean {
     return false
 }
 
-fun main() = Day07().runHere()
+fun main() {
+    Day07().runHere()
+}

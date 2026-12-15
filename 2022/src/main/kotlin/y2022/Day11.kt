@@ -124,4 +124,6 @@ data class Monkey(
     }
 }
 
-fun main() = Day11().runHere()
+fun main() {
+    Day11().runHere()
+}

@@ -82,4 +82,6 @@ private class Day13ShuttleSearch(private val text: String) {
     }
 }
 
-fun main() = Day13().runHere()
+fun main() {
+    Day13().runHere()
+}

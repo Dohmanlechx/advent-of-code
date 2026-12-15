@@ -104,4 +104,6 @@ private data class Passport(
         this.filter(Char::isDigit).length == 9
 }
 
-fun main() = Day04().runHere()
+fun main() {
+    Day04().runHere()
+}

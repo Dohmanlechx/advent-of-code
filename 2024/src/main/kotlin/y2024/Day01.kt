@@ -37,4 +37,6 @@ private fun d01b(a: List<Int>, b: List<Int>): Int {
     return sum
 }
 
-fun main() = Day01().runHere()
+fun main() {
+    Day01().runHere()
+}

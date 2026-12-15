@@ -93,4 +93,6 @@ private class Guard {
         lab.getOrNull(y + facing.y)?.getOrNull(x + facing.x)
 }
 
-fun main() = Day06().runHere()
+fun main() {
+    Day06().runHere()
+}

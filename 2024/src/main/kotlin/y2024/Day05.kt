@@ -65,4 +65,6 @@ private data class Page(
     override fun compareTo(other: Page) = if (num in other.bef) 0 else -1
 }
 
-fun main() = Day05().runHere()
+fun main() {
+    Day05().runHere()
+}

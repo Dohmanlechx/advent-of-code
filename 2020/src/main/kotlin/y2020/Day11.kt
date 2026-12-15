@@ -270,4 +270,6 @@ private class Day11SeatingSystem(private val text: String) {
     }
 }
 
-fun main() = Day11().runHere()
+fun main() {
+    Day11().runHere()
+}

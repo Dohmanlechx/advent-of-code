@@ -82,13 +82,19 @@ class DayRunner(private val env: Map<String, String> = System.getenv()) {
                 val limit = ResultLine.parseLimit(line)?.also { s -> limitSeconds.set(effectiveTimeout(explicitTimeout, s, DEFAULT_TIMEOUT)) }
                 if (result != null || limit != null) output.protocolLine() else output.line(line)
             }
-        }.apply { isDaemon = true; start() }
+        }.apply {
+            isDaemon = true
+            start()
+        }
         val errReader = Thread {
             process.errorStream.bufferedReader().forEachLine { line ->
                 stderr.addLast(line)
                 while (stderr.size > STDERR_TAIL) stderr.pollFirst()
             }
-        }.apply { isDaemon = true; start() }
+        }.apply {
+            isDaemon = true
+            start()
+        }
 
         var finished = false
         while (!finished) {

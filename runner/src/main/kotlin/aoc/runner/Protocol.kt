@@ -15,8 +15,7 @@ object ResultLine {
     const val LIMIT_PREFIX = "AOC-LIMIT "
 
     /** `AOC-LIMIT <seconds>`: the day's own time limit, or null for any other line. */
-    fun parseLimit(line: String): Long? =
-        if (line.startsWith(LIMIT_PREFIX)) line.substring(LIMIT_PREFIX.length).trim().toLongOrNull()?.takeIf { it > 0 } else null
+    fun parseLimit(line: String): Long? = if (line.startsWith(LIMIT_PREFIX)) line.substring(LIMIT_PREFIX.length).trim().toLongOrNull()?.takeIf { it > 0 } else null
 
     fun parse(line: String): PartResult? {
         if (!line.startsWith(PREFIX)) return null
@@ -47,11 +46,18 @@ private class FlatJson(private val s: String) {
         val result = mutableMapOf<String, Any>()
         expect('{')
         skipWs()
-        if (peek() == '}') return result.also { i++; end() }
+        if (peek() == '}') {
+            return result.also {
+                i++
+                end()
+            }
+        }
         while (true) {
             skipWs()
             val key = parseString()
-            skipWs(); expect(':'); skipWs()
+            skipWs()
+            expect(':')
+            skipWs()
             result[key] = if (peek() == '"') parseString() else parseLong()
             skipWs()
             when (next()) {
@@ -77,7 +83,8 @@ private class FlatJson(private val s: String) {
                     'f' -> sb.append('\u000c')
                     'u' -> {
                         require(i + 4 <= s.length) { "bad escape" }
-                        sb.append(s.substring(i, i + 4).toInt(16).toChar()); i += 4
+                        sb.append(s.substring(i, i + 4).toInt(16).toChar())
+                        i += 4
                     }
                     else -> fail()
                 }
@@ -93,10 +100,17 @@ private class FlatJson(private val s: String) {
         return s.substring(start, i).toLongOrNull() ?: fail()
     }
 
-    private fun skipWs() { while (i < s.length && s[i].isWhitespace()) i++ }
+    private fun skipWs() {
+        while (i < s.length && s[i].isWhitespace()) i++
+    }
     private fun peek(): Char = if (i < s.length) s[i] else fail()
     private fun next(): Char = if (i < s.length) s[i++] else fail()
-    private fun expect(c: Char) { if (next() != c) fail() }
-    private fun end() { skipWs(); if (i != s.length) fail() }
+    private fun expect(c: Char) {
+        if (next() != c) fail()
+    }
+    private fun end() {
+        skipWs()
+        if (i != s.length) fail()
+    }
     private fun fail(): Nothing = throw IllegalArgumentException("malformed result line")
 }

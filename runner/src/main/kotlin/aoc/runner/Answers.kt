@@ -55,11 +55,20 @@ object AnswersFile {
             val c = s[i]
             if (c == '\\' && i + 1 < s.length) {
                 when (s[i + 1]) {
-                    'n' -> { append('\n'); i += 2; continue }
-                    '\\' -> { append('\\'); i += 2; continue }
+                    'n' -> {
+                        append('\n')
+                        i += 2
+                        continue
+                    }
+                    '\\' -> {
+                        append('\\')
+                        i += 2
+                        continue
+                    }
                 }
             }
-            append(c); i++
+            append(c)
+            i++
         }
     }
 }

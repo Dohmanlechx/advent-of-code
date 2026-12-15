@@ -48,4 +48,6 @@ private class Day09EncodingError(private val text: String) {
         numbers.subList(i - preambleLength, i - 1).any { numbers[i - j] + it == numbers[i] }
 }
 
-fun main() = Day09().runHere()
+fun main() {
+    Day09().runHere()
+}

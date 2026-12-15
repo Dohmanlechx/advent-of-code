@@ -1,0 +1,18 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{kt,kts}]
+indent_size = 4
+ktlint_code_style = intellij_idea
+
+[*.bat]
+end_of_line = crlf
+
+# Trailing spaces are part of drawn answers (e.g. the last row of a drawing).
+[answers/*.txt]
+trim_trailing_whitespace = false

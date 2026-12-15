@@ -64,4 +64,6 @@ private fun checkLine(line: List<Int>, removeAt: Int = -1): Boolean {
 }
 */
 
-fun main() = Day02().runHere()
+fun main() {
+    Day02().runHere()
+}

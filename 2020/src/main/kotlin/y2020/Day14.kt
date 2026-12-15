@@ -49,4 +49,6 @@ private fun String.toBinary(): String =
         .toString(2)
         .padStart(36, '0')
 
-fun main() = Day14().runHere()
+fun main() {
+    Day14().runHere()
+}

@@ -69,4 +69,6 @@ private fun List<String>.trailhead(
     }
 }
 
-fun main() = Day10().runHere()
+fun main() {
+    Day10().runHere()
+}

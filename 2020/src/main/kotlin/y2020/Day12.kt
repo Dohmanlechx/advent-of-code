@@ -112,4 +112,6 @@ private class Day12RainRisk(private val text: String) {
     }
 }
 
-fun main() = Day12().runHere()
+fun main() {
+    Day12().runHere()
+}

@@ -129,4 +129,6 @@ data class Directory(
     }
 }
 
-fun main() = Day07().runHere()
+fun main() {
+    Day07().runHere()
+}

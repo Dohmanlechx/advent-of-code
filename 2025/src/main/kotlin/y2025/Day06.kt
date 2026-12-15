@@ -62,4 +62,6 @@ private fun List<String>.toNumbers() =
 private fun List<Char?>.toDigit() =
     filterNotNull().filter(Char::isDigit).joinToString("").trim().toLong()
 
-fun main() = Day06().runHere()
+fun main() {
+    Day06().runHere()
+}

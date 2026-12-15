@@ -59,4 +59,6 @@ private fun p1p2(): Pair<Int, String> {
     // #    ###   ##  #  # #  # ####  ##  #  #
 }
 
-fun main() = Day10().runHere()
+fun main() {
+    Day10().runHere()
+}

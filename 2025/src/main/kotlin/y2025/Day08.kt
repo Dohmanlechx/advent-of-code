@@ -84,4 +84,6 @@ data class Box(val x: Double, val y: Double, val z: Double) {
     }
 }
 
-fun main() = Day08().runHere()
+fun main() {
+    Day08().runHere()
+}

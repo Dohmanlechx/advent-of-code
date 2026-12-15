@@ -89,4 +89,6 @@ private class Day07HandyHaversacks(private val text: String) {
         map { it.filter(Char::isLetter) }
 }
 
-fun main() = Day07().runHere()
+fun main() {
+    Day07().runHere()
+}

@@ -80,4 +80,6 @@ private class Day08HandheldHalting(private val text: String) {
         map { Operation(action = it.take(3), steps = it.split(" ").last().toInt()) }
 }
 
-fun main() = Day08().runHere()
+fun main() {
+    Day08().runHere()
+}

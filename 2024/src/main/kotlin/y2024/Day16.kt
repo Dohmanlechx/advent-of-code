@@ -109,4 +109,6 @@ data class Reindeer(
     }
 }
 
-fun main() = Day16().runHere()
+fun main() {
+    Day16().runHere()
+}

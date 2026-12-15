@@ -98,4 +98,6 @@ data class Number(
     }
 }
 
-fun main() = Day03().runHere()
+fun main() {
+    Day03().runHere()
+}

@@ -128,4 +128,6 @@ sealed class Shape {
     abstract fun versus(opponent: Shape): Result
 }
 
-fun main() = Day02().runHere()
+fun main() {
+    Day02().runHere()
+}

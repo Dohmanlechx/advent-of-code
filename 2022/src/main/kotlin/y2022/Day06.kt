@@ -35,4 +35,6 @@ private fun String.marker(len: Int): Int {
     return -1
 }
 
-fun main() = Day06().runHere()
+fun main() {
+    Day06().runHere()
+}

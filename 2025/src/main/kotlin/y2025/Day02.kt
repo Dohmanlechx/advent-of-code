@@ -39,4 +39,6 @@ private fun solve(text: String, p2: Boolean): Long {
     return res
 }
 
-fun main() = Day02().runHere()
+fun main() {
+    Day02().runHere()
+}

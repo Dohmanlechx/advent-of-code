@@ -162,4 +162,6 @@ data class Tile(
     override fun toString() = "$x,$y"
 }
 
-fun main() = Day09().runHere()
+fun main() {
+    Day09().runHere()
+}

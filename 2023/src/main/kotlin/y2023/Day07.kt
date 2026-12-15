@@ -115,4 +115,6 @@ fun Char.strength(): Int {
     return m[this] ?: this.digitToInt()
 }
 
-fun main() = Day07().runHere()
+fun main() {
+    Day07().runHere()
+}

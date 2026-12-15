@@ -83,14 +83,16 @@ fun resultLine(part: Int, status: String, answer: String? = null, nanos: Long? =
 
 private fun jsonString(s: String): String = buildString {
     append('"')
-    for (c in s) when (c) {
-        '"' -> append("\\\"")
-        '\\' -> append("\\\\")
-        '\n' -> append("\\n")
-        '\r' -> append("\\r")
-        '\t' -> append("\\t")
-        // Pure ASCII: the runner then reads the same answer whatever the console code page is (Windows).
-        else -> if (c < ' ' || c.code > 0x7e) append("\\u%04x".format(c.code)) else append(c)
+    for (c in s) {
+        when (c) {
+            '"' -> append("\\\"")
+            '\\' -> append("\\\\")
+            '\n' -> append("\\n")
+            '\r' -> append("\\r")
+            '\t' -> append("\\t")
+            // Pure ASCII: the runner then reads the same answer whatever the console code page is (Windows).
+            else -> if (c < ' ' || c.code > 0x7e) append("\\u%04x".format(c.code)) else append(c)
+        }
     }
     append('"')
 }

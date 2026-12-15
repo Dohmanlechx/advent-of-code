@@ -44,4 +44,6 @@ val Int.wrapped: Int
         return offset
     }
 
-fun main() = Day01().runHere()
+fun main() {
+    Day01().runHere()
+}

@@ -26,8 +26,7 @@ class Repo(val root: Path) {
 
     fun input(year: Int, day: Int): Path = root.resolve("inputs").resolve("$year").resolve(dd(day) + ".txt")
 
-    fun example(year: Int, day: Int, n: Int): Path =
-        root.resolve("examples").resolve("$year").resolve(dd(day) + (if (n == 1) "" else "-$n") + ".txt")
+    fun example(year: Int, day: Int, n: Int): Path = root.resolve("examples").resolve("$year").resolve(dd(day) + (if (n == 1) "" else "-$n") + ".txt")
 
     fun answers(year: Int): Path = root.resolve("answers").resolve("$year.txt")
 

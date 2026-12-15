@@ -61,4 +61,6 @@ private fun printEasterEgg(robots: List<Robot>): String = buildString {
     }
 }
 
-fun main() = Day14().runHere()
+fun main() {
+    Day14().runHere()
+}

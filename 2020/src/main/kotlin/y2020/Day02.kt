@@ -51,4 +51,6 @@ private class Day02PasswordPhilosophy(private val text: String) {
     }
 }
 
-fun main() = Day02().runHere()
+fun main() {
+    Day02().runHere()
+}

@@ -112,4 +112,6 @@ class Knot(private var y: Int, private var x: Int) {
     }
 }
 
-fun main() = Day09().runHere()
+fun main() {
+    Day09().runHere()
+}

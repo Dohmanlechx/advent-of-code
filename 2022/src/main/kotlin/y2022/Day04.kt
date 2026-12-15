@@ -40,4 +40,6 @@ private fun List<String>.toPairList(): List<Pair<IntRange, IntRange>> =
         Pair(a1..a2, b1..b2)
     }
 
-fun main() = Day04().runHere()
+fun main() {
+    Day04().runHere()
+}

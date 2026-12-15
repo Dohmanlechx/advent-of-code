@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day05 : Day {
@@ -63,3 +64,5 @@ private data class Page(
 ) : Comparable<Page> {
     override fun compareTo(other: Page) = if (num in other.bef) 0 else -1
 }
+
+fun main() = Day05().runHere()

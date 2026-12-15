@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day10 : Day {
@@ -26,3 +27,5 @@ private class Day10AdapterArray(private val text: String) {
         return oneStepDiffs * threeStepsDiffs
     }
 }
+
+fun main() = Day10().runHere()

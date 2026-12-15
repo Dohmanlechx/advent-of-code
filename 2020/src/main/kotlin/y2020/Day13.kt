@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day13 : Day {
@@ -80,3 +81,5 @@ private class Day13ShuttleSearch(private val text: String) {
         return true
     }
 }
+
+fun main() = Day13().runHere()

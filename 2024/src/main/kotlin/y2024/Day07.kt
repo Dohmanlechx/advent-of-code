@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day07 : Day {
@@ -49,3 +50,5 @@ private fun isCalibrationValid(result: Long, numbers: List<Long>): Boolean {
     // Addition and multiplication didn't work
     return false
 }
+
+fun main() = Day07().runHere()

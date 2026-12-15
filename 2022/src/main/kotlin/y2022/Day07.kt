@@ -1,6 +1,7 @@
 package y2022
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day07 : Day {
@@ -127,3 +128,5 @@ data class Directory(
         }
     }
 }
+
+fun main() = Day07().runHere()

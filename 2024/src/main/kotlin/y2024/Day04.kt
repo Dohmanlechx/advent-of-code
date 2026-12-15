@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day04 : Day {
@@ -69,3 +70,5 @@ enum class Dir(val x: Int, val y: Int) {
     N(0, -1),
     NE(1, -1),
 }
+
+fun main() = Day04().runHere()

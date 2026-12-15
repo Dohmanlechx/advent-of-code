@@ -1,6 +1,7 @@
 package y2026
 
 import aoc.Day
+import aoc.runHere
 
 class Day01 : Day {
     override fun part1(input: String): Any = solve(input, Part.ONE)
@@ -27,3 +28,4 @@ private fun solve(input: String, part: Part): Any {
         .fold(1) { acc, i -> acc * i.key }
 }
 
+fun main() = Day01().runHere()

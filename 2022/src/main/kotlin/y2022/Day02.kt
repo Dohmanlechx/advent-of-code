@@ -1,6 +1,7 @@
 package y2022
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day02 : Day {
@@ -126,3 +127,5 @@ sealed class Shape {
     abstract val points: Int
     abstract fun versus(opponent: Shape): Result
 }
+
+fun main() = Day02().runHere()

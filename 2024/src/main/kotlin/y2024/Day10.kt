@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 private val possibleDirections = listOf(Dir.N, Dir.E, Dir.S, Dir.W)
@@ -67,3 +68,5 @@ private fun List<String>.trailhead(
         }
     }
 }
+
+fun main() = Day10().runHere()

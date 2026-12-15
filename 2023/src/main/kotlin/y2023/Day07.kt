@@ -1,6 +1,7 @@
 package y2023
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 typealias Hand = List<Char>
@@ -113,3 +114,5 @@ fun Char.strength(): Int {
     val m = mapOf('T' to 10, 'J' to 11, 'Q' to 12, 'K' to 13, 'A' to 14)
     return m[this] ?: this.digitToInt()
 }
+
+fun main() = Day07().runHere()

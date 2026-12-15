@@ -1,6 +1,7 @@
 package y2022
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day10 : Day {
@@ -57,3 +58,5 @@ private fun p1p2(): Pair<Int, String> {
     // #    #  # #  # # #  #  # #    #  # #  #
     // #    ###   ##  #  # #  # ####  ##  #  #
 }
+
+fun main() = Day10().runHere()

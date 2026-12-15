@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day09 : Day {
@@ -46,3 +47,5 @@ private class Day09EncodingError(private val text: String) {
     private fun canFindNumbersToSum(i: Int, j: Int) =
         numbers.subList(i - preambleLength, i - 1).any { numbers[i - j] + it == numbers[i] }
 }
+
+fun main() = Day09().runHere()

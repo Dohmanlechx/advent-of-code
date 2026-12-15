@@ -1,6 +1,7 @@
 package y2023
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day06 : Day {
@@ -43,3 +44,4 @@ fun String.timesFlattened() = times().join()
 fun String.distancesFlattened() = distances().join()
 fun List<String>.join() = joinToString(" ").replace(" ", "").let(String::toLong)
 
+fun main() = Day06().runHere()

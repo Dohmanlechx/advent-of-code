@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day03 : Day {
@@ -41,3 +42,5 @@ private class Day03TobogganTrajectory(private val text: String) {
         return treeCount
     }
 }
+
+fun main() = Day03().runHere()

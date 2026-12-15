@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 import kotlin.math.abs
 
@@ -110,3 +111,5 @@ private class Day12RainRisk(private val text: String) {
 
     }
 }
+
+fun main() = Day12().runHere()

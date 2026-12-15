@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day11 : Day {
@@ -37,3 +38,5 @@ private fun d11a(text: String): Int {
 fun Long.hasEvenNumberOfDigits(): Boolean {
     return toString().split("").filterNot(String::isBlank).size % 2 == 0
 }
+
+fun main() = Day11().runHere()

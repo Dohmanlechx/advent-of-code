@@ -83,6 +83,10 @@ class Day01 : Day {
 }
 ```
 
+Every day file ends with `fun main() = Day01().runHere()`: press the IDE's run/debug arrow next to it
+to run that day in-process on its input (breakpoints work; `runHere(example = 1)` uses the example). Open the
+repo in IntelliJ as a Gradle project for that.
+
 `aoc.rows()` and `aoc.ints()` in `kotlin-common` help with parsing. `println` freely: when you run one day
 (or pass `--output`), what a solution prints on stdout is shown under its rows once the day finishes, up to
 200 lines. stderr is only shown when a day crashes. A known-slow day can ask for more than the 60 s default with

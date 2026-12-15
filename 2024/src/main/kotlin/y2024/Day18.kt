@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 import kotlin.math.abs
 
@@ -114,3 +115,5 @@ data class Node(val v2: Vector2, val obstacle: Boolean) {
     // Total cost
     val fCost = gCost + hCost
 }
+
+fun main() = Day18().runHere()

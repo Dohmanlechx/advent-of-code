@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 private lateinit var lines: List<String>
@@ -48,3 +49,5 @@ private fun d23b(): String {
         .groupingBy { it }.eachCount().maxBy { it.value }.key
     return password
 }
+
+fun main() = Day23().runHere()

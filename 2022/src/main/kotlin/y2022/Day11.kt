@@ -1,6 +1,7 @@
 package y2022
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day11 : Day {
@@ -122,3 +123,5 @@ data class Monkey(
                 "........................"
     }
 }
+
+fun main() = Day11().runHere()

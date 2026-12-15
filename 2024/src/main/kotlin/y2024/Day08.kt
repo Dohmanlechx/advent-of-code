@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day08 : Day {
@@ -47,3 +48,5 @@ private fun List<String>.placeNode(x: Int, y: Int): List<String> =
         if (x !in row.indices || y > col || col != y) row
         else row.toCharArray().apply { this[x] = '#' }.concatToString()
     }
+
+fun main() = Day08().runHere()

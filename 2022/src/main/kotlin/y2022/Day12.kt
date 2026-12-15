@@ -1,6 +1,7 @@
 package y2022
 
 import aoc.Day
+import aoc.runHere
 import aoc.NotImplemented
 
 typealias Position = Pair<Int, Int>
@@ -80,3 +81,5 @@ private fun Hill.startPosition(): Position {
 
 private infix fun Char.isOneLowerThan(other: Char): Boolean =
   this == other ||  (this + 1) == other
+
+fun main() = Day12().runHere()

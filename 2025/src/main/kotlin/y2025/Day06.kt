@@ -1,6 +1,7 @@
 package y2025
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day06 : Day {
@@ -60,3 +61,5 @@ private fun List<String>.toNumbers() =
 
 private fun List<Char?>.toDigit() =
     filterNotNull().filter(Char::isDigit).joinToString("").trim().toLong()
+
+fun main() = Day06().runHere()

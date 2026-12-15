@@ -1,6 +1,7 @@
 package y2025
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day01 : Day {
@@ -42,3 +43,5 @@ val Int.wrapped: Int
         }
         return offset
     }
+
+fun main() = Day01().runHere()

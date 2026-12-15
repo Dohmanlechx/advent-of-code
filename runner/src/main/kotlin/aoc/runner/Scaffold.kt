@@ -49,11 +49,14 @@ class Scaffold(private val repo: Repo, private val inputs: Inputs, private val t
         |
         |import aoc.Day
         |import aoc.NotImplemented
+        |import aoc.runHere
         |
         |class Day${dd(day)} : Day {
         |    override fun part1(input: String): Any? = NotImplemented
         |
         |    override fun part2(input: String): Any? = NotImplemented
         |}
+        |
+        |fun main() = Day${dd(day)}().runHere()
         |""".trimMargin()
 }

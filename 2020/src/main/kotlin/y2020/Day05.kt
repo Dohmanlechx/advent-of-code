@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day05 : Day {
@@ -64,3 +65,5 @@ private class Day05BinaryBoarding(private val text: String) {
         return seatIds
     }
 }
+
+fun main() = Day05().runHere()

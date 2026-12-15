@@ -1,6 +1,7 @@
 package y2025
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 import kotlin.math.abs
 import kotlin.math.sqrt
@@ -82,3 +83,5 @@ data class Box(val x: Double, val y: Double, val z: Double) {
         return sqrt(x.pow(2) + y.pow(2) + z.pow(2))
     }
 }
+
+fun main() = Day08().runHere()

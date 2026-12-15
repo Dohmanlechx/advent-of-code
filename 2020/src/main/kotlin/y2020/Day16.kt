@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day16 : Day {
@@ -88,3 +89,5 @@ private class Day16TicketTranslation(private val text: String) {
     private fun String.toIntRange(): IntRange =
         substringBefore("-").filter(Char::isDigit).toInt()..substringAfter("-").filter(Char::isDigit).toInt()
 }
+
+fun main() = Day16().runHere()

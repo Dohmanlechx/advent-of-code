@@ -1,6 +1,7 @@
 package y2022
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day01 : Day {
@@ -24,3 +25,5 @@ private fun scoreboard(text: String): List<Int> =
         .split("  ")
         .map { it.split(" ").map(String::toInt).sum() }
         .sortedDescending()
+
+fun main() = Day01().runHere()

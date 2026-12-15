@@ -1,6 +1,7 @@
 package y2025
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 data class Battery(
@@ -45,3 +46,5 @@ private fun solve(text: String, count: Int): Long {
 
 private fun String.toBatteries(): List<Int> =
     split("").filter(String::isNotEmpty).map(String::toInt)
+
+fun main() = Day03().runHere()

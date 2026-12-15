@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 import kotlin.math.abs
 
@@ -62,3 +63,5 @@ private fun checkLine(line: List<Int>, removeAt: Int = -1): Boolean {
     }
 }
 */
+
+fun main() = Day02().runHere()

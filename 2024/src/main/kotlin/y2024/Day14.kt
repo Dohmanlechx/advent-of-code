@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 private const val W = 101
@@ -59,3 +60,5 @@ private fun printEasterEgg(robots: List<Robot>): String = buildString {
         }
     }
 }
+
+fun main() = Day14().runHere()

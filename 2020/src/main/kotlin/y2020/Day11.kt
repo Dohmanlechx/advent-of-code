@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day11 : Day {
@@ -268,3 +269,5 @@ private class Day11SeatingSystem(private val text: String) {
         return true
     }
 }
+
+fun main() = Day11().runHere()

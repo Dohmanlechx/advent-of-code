@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day02 : Day {
@@ -49,3 +50,5 @@ private class Day02PasswordPhilosophy(private val text: String) {
         return validPasswordsCount
     }
 }
+
+fun main() = Day02().runHere()

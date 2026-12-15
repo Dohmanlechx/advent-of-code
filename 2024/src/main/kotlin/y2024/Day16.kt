@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.NotImplemented
 import aoc.rows
 
@@ -107,3 +108,5 @@ data class Reindeer(
         )[f]!!
     }
 }
+
+fun main() = Day16().runHere()

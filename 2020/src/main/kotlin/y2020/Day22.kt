@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day22 : Day {
@@ -39,3 +40,5 @@ private class Day22CrabCombat(private val text: String) {
         elements.sortedDescending().forEach { add(it) }
     }
 }
+
+fun main() = Day22().runHere()

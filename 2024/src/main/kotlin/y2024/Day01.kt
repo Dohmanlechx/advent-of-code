@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 import kotlin.math.abs
 
@@ -35,3 +36,5 @@ private fun d01b(a: List<Int>, b: List<Int>): Int {
     }
     return sum
 }
+
+fun main() = Day01().runHere()

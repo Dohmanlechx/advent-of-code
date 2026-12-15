@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day13 : Day {
@@ -53,3 +54,5 @@ private fun String.parsePrize() = Vector2(
     substringAfter("X=").substringBefore(",").toInt(),
     substringAfter("Y=").toInt()
 )
+
+fun main() = Day13().runHere()

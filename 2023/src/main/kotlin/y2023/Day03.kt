@@ -1,6 +1,7 @@
 package y2023
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 import kotlin.math.absoluteValue
 
@@ -96,3 +97,5 @@ data class Number(
         return false
     }
 }
+
+fun main() = Day03().runHere()

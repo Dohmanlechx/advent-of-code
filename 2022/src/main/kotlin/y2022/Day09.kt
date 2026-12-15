@@ -1,6 +1,7 @@
 package y2022
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 import kotlin.math.abs
 
@@ -110,3 +111,5 @@ class Knot(private var y: Int, private var x: Int) {
         visitedPositions.add(Pair(x, y))
     }
 }
+
+fun main() = Day09().runHere()

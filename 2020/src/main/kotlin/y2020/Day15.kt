@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day15 : Day {
@@ -27,3 +28,5 @@ private class Day15RambunctiousRecitation(private val text: String) {
         return lastNumber
     }
 }
+
+fun main() = Day15().runHere()

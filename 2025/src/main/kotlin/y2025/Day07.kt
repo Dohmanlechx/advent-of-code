@@ -1,6 +1,7 @@
 package y2025
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day07 : Day {
@@ -53,3 +54,4 @@ private fun isSplit(
     }
 }
 
+fun main() = Day07().runHere()

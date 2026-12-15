@@ -1,6 +1,7 @@
 package y2022
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day04 : Day {
@@ -38,3 +39,5 @@ private fun List<String>.toPairList(): List<Pair<IntRange, IntRange>> =
         val b2 = it.substringAfter(',').substringAfter('-').toInt()
         Pair(a1..a2, b1..b2)
     }
+
+fun main() = Day04().runHere()

@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day01 : Day {
@@ -41,3 +42,5 @@ private class Day01ReportRepair(private val text: String) {
         return -1
     }
 }
+
+fun main() = Day01().runHere()

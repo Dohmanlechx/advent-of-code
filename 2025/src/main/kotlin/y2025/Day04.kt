@@ -1,6 +1,7 @@
 package y2025
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day04 : Day {
@@ -43,3 +44,5 @@ private fun solve(text: String, p2: Boolean): Int {
 
     return res
 }
+
+fun main() = Day04().runHere()

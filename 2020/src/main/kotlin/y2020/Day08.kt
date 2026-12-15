@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day08 : Day {
@@ -78,3 +79,5 @@ private class Day08HandheldHalting(private val text: String) {
     private fun List<String>.mapToOperations() =
         map { Operation(action = it.take(3), steps = it.split(" ").last().toInt()) }
 }
+
+fun main() = Day08().runHere()

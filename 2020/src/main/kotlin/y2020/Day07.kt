@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day07 : Day {
@@ -87,3 +88,5 @@ private class Day07HandyHaversacks(private val text: String) {
     private fun Children.removeAmount() =
         map { it.filter(Char::isLetter) }
 }
+
+fun main() = Day07().runHere()

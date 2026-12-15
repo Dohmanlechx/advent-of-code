@@ -1,6 +1,7 @@
 package y2023
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day01 : Day {
@@ -63,3 +64,5 @@ private fun d1b(text: String): Any {
 }
 
 fun String.convertFirstLastToNumber() = "${first()}${last()}".toInt()
+
+fun main() = Day01().runHere()

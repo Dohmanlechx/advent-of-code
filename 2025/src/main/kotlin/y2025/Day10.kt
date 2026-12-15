@@ -1,6 +1,7 @@
 package y2025
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 typealias Button = List<Int>
@@ -78,3 +79,5 @@ private infix fun List<Button>.satisfies(machine: List<Boolean>): Boolean {
     }
     return lights.none { it }
 }
+
+fun main() = Day10().runHere()

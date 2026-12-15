@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day14 : Day {
@@ -47,3 +48,5 @@ private fun String.toBinary(): String =
     this.toLong()
         .toString(2)
         .padStart(36, '0')
+
+fun main() = Day14().runHere()

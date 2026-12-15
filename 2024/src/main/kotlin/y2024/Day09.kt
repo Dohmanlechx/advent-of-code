@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day09 : Day {
@@ -60,3 +61,5 @@ private fun List<Long?>.fragmentFast(): List<Long?> {
     }
     return ids
 }
+
+fun main() = Day09().runHere()

@@ -1,6 +1,7 @@
 package y2022
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day08 : Day {
@@ -117,3 +118,5 @@ data class Forest(val input: List<String>) {
         return up * down * left * right
     }
 }
+
+fun main() = Day08().runHere()

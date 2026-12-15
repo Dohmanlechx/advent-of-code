@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day04 : Day {
@@ -102,3 +103,5 @@ private data class Passport(
     private fun String.isValidPassportID() =
         this.filter(Char::isDigit).length == 9
 }
+
+fun main() = Day04().runHere()

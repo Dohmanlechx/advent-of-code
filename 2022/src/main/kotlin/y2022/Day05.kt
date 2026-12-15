@@ -1,6 +1,7 @@
 package y2022
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 typealias Stack = MutableList<Char>
@@ -81,3 +82,5 @@ private fun Stack.cratesTo(other: Stack, count: Int) {
 
 private fun Collection<Stack>.tops(): String =
     map(Stack::last).joinToString("")
+
+fun main() = Day05().runHere()

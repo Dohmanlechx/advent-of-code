@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day06 : Day {
@@ -91,3 +92,5 @@ private class Guard {
     fun peek(lab: List<String>): Char? =
         lab.getOrNull(y + facing.y)?.getOrNull(x + facing.x)
 }
+
+fun main() = Day06().runHere()

@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 private lateinit var patterns: List<String>
@@ -50,3 +51,5 @@ private fun p2(d: String, s: Long): Long {
     }
     return sum
 }
+
+fun main() = Day19().runHere()

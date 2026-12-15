@@ -1,6 +1,7 @@
 package y2023
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 import kotlin.math.pow
 
@@ -63,3 +64,5 @@ private fun generateCardsFromInput(text: String): List<Card> {
         Card(number - 1, number, winningNumbers, playingNumbers)
     }
 }
+
+fun main() = Day04().runHere()

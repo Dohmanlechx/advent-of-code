@@ -1,6 +1,7 @@
 package y2023
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 import kotlin.math.max
 
@@ -64,3 +65,5 @@ fun List<String>.countOfColor(color: RGB): Int {
     val name = color.name.lowercase()
     return find { it.contains(name) }?.substringBefore(" $name")?.trim()?.toInt() ?: 0
 }
+
+fun main() = Day02().runHere()

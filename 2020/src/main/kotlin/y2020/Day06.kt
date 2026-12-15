@@ -1,6 +1,7 @@
 package y2020
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day06 : Day {
@@ -27,3 +28,5 @@ private class Day06CustomCustoms(private val text: String) {
             .sum()
 
 }
+
+fun main() = Day06().runHere()

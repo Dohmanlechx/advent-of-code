@@ -1,6 +1,7 @@
 package y2025
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 class Day09 : Day {
@@ -160,3 +161,5 @@ data class Tile(
 ) {
     override fun toString() = "$x,$y"
 }
+
+fun main() = Day09().runHere()

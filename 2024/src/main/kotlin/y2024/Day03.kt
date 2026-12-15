@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 const val DO = "do()"
@@ -37,3 +38,5 @@ private fun String.mul(): Int =
             val (a, b) = it.substringAfter("(").substringBefore(")").split(",").map(String::toInt)
             a * b
         }
+
+fun main() = Day03().runHere()

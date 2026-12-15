@@ -1,6 +1,7 @@
 package y2024
 
 import aoc.Day
+import aoc.runHere
 import aoc.rows
 
 private const val WALL_P1 = '#'
@@ -136,3 +137,5 @@ private data class Pusher(var p: Vector2 = Vector2(0, 0)) {
         p = p.offset(f)
     }
 }
+
+fun main() = Day15().runHere()
